@@ -1,0 +1,358 @@
+/* 测试多重描边文本 */
+.show{
+    position: relative;
+    z-index: 0;
+}
+
+.show::before,
+.show::after {
+    content: attr(data-name);
+    position: absolute; 
+    left: 0;
+    z-index: -1;
+}
+.show::before {
+    -webkit-text-stroke: 7px #000000;
+}
+.show::after {
+    -webkit-text-stroke: 5px #ffffff;
+}
+
+/* 日间/黑夜模式切换按钮效果 */
+/* 日间按钮 */
+.check-sun {
+    position: relative;
+    overflow: hidden;
+    transition: 0.5s all;
+    box-shadow: 
+        0 -3px 4px #999,
+        inset 0 3px 5px #333,
+        0 4px 4px #ffe,
+        inset 0 -3px 5px #ddd;
+}
+
+.check-sun::before {
+    content: "";
+    position: absolute;
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #e9cb50;
+    transition: 0.5s all;
+    inset: 7.5px;
+    box-shadow: 
+        0 0 5px #333,
+        inset 2px 2px 3px #f8f4e4,
+        inset -2px -2px 3px #665613;
+}
+
+.check-sun::after {
+    content: "";
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    inset: 10px;
+    border-radius: 50%;
+    transition: 0.5s all;
+    box-shadow: 
+        10px 60px 0 10px #fff,
+        65px 60px 0 5px #fff,
+        95px 70px 0 10px #fff,
+        135px 45px 0 5px #fff,
+        170px 35px 0 10px #fff,
+        195px -5px 0 10px #fff,
+        -10px 0 0 50px rgba(255, 255, 255, .2),
+        15px 0 0 50px rgba(255, 255, 255, .15),
+        40px 0 0 50px rgba(255, 255, 255, .21),
+        10px 40px 0 10px #abc1d9,
+        70px 35px 0 10px #abc1d9,
+        95px 40px 0 10px #abc1d9,
+        135px 20px 0 10px #abc1d9,
+        155px 15px 0 10px #abc1d9,
+        190px -20px 0 10px #abc1d9;
+}
+/* 黑夜按钮效果 */
+.check-moon {
+    position: relative;
+    overflow: hidden;
+    background: 
+            radial-gradient(circle at 18% 20px, #fff, #fff 6px, transparent 7px, transparent),
+            radial-gradient(circle at 35% 45px, #fff, #fff 1px, transparent 2px, transparent),
+            radial-gradient(circle at 10% 70px, #fff, #fff 2.5px, transparent 3.5px, transparent),
+            radial-gradient(circle at 25% 15px, #fff, #fff 3px, transparent 4px, transparent),
+            radial-gradient(circle at 15% 50px, #fff, #fff 1.5px, transparent 2.5px, transparent),
+            radial-gradient(circle at 30% 75px, #fff, #fff 5px, transparent 6px, transparent),
+            radial-gradient(circle at 5% 30px, #fff, #fff 0.5px, transparent 1.5px, transparent),
+            radial-gradient(circle at 25% 60px, #fff, #fff 0.5px, transparent 1.5px, transparent),
+            radial-gradient(circle at 7% 35px, #fff, #fff 0.5px, transparent 1.5px, transparent),
+            linear-gradient(90deg, #2b303e, #2b303e 50%, #5a81b4 50%, #5a81b4);
+    background-repeat: no-repeat;
+    background-size: 200% 100%;
+    background-position: 0 0;
+    transition: 0.5s all;
+    box-shadow: 
+        0 -3px 4px #999,
+        inset 0 3px 5px #333,
+        0 4px 4px #ffe,
+        inset 0 -3px 5px #ddd;
+}
+
+.check-moon::before {
+    content: "";
+    position: absolute;
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    transition: 0.5s all;
+    inset: 7.5px;
+    translate: 130px;
+    background: 
+        radial-gradient(circle at 50% 20px, #939aa5, #939aa5 6.5px, transparent 7px, transparent),
+        radial-gradient(circle at 35% 45px, #939aa5, #939aa5 11.5px, transparent 12px, transparent),
+        radial-gradient(circle at 72% 50px, #939aa5, #939aa5 8.5px, transparent 9px, transparent),
+        radial-gradient(#cbcdda, #cbcdda);
+    box-shadow: 
+        0 0 5px #333,
+        inset 2px 2px 3px #f8f4e4,
+        inset -2px -2px 3px #665613;
+}
+
+.check-moon::after {
+    content: "";
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    inset: 10px;
+    border-radius: 50%;
+    transition: 0.5s all;
+    transform: translate(130px);
+    box-shadow: 
+        10px 60px 0 10px transparent,
+        65px 60px 0 5px transparent,
+        95px 70px 0 10px transparent,
+        135px 45px 0 5px transparent,
+        170px 35px 0 10px transparent,
+        195px -5px 0 10px transparent,
+        10px 0 0 50px rgba(255, 255, 255, .2),
+        -15px 0 0 50px rgba(255, 255, 255, .15),
+        -40px 0 0 50px rgba(255, 255, 255, .21),
+        10px 40px 0 10px transparent,
+        70px 35px 0 10px transparent,
+        95px 40px 0 10px transparent,
+        135px 20px 0 10px transparent,
+        155px 15px 0 10px transparent,
+        190px -20px 0 10px transparent;
+}
+
+/* 自定义的按钮样式 */
+.common-customize-btn{
+    align-items: center;
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    margin-left: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    height: 32px;
+    justify-content: center;
+    line-height: 1;
+    outline: none;
+    text-align: center;
+    -webkit-user-select: none;
+    user-select: none;
+    vertical-align: middle;
+    white-space: nowrap;
+    transition: all 0.3s;
+    box-shadow: 6px 6px 12px #c5c5c5, -6px -6px 12px #ffffff;
+}
+
+/* 突起按钮 */
+.common-protruding-btn {
+    box-shadow: 4px 4px 8px #c5c5c5, -4px -4px 8px #ffffff;
+}
+
+.common-protruding-btn:hover {
+    box-shadow: 2px 2px 6px #c5c5c5, -2px -2px 6px #ffffff;
+}
+
+.common-protruding-btn:active {
+    box-shadow: inset 2px 2px 6px #c5c5c5, inset -2px -2px 6px #ffffff;
+}
+
+.common-protruding-btn.is-disabled{
+    box-shadow:
+    inset 0 0.125em 0.125em rgba(0, 0, 0, 0.05),
+    inset 0 -0.125em 0.125em rgba(255, 255, 255, 0.5),
+    0 0.25em 0.125em -0.125em rgba(0, 0, 0, 0.2),
+    0 0 0.1em 0.25em inset rgba(255, 255, 255, 0.2),
+    0 0 0 0 rgba(255, 255, 255, 1);
+}
+
+.common-protruding-btn.is-disabled:hover{
+    box-shadow:
+    inset 0 0.125em 0.125em rgba(0, 0, 0, 0.05),
+    inset 0 -0.125em 0.125em rgba(255, 255, 255, 0.5),
+    0 0.15em 0.05em -0.1em rgba(0, 0, 0, 0.25),
+    0 0 0.05em 0.1em inset rgba(255, 255, 255, 0.5),
+    0 0 0 0 rgba(255, 255, 255, 1);
+}
+
+/* 凹陷按钮  */
+.common-concavity-btn{
+    box-shadow: inset 2px 2px 5px #000000, inset -5px -5px 10px #ffffff;
+}
+
+/* 双线边框按钮 开始*/
+.common-double-border-btn{
+    box-sizing: border-box;
+    border: 3px double #f4f4f5;
+    box-shadow:
+    0 0.125em 0.125em rgba(0, 0, 0, 0.05), 
+    0 -0.125em 0.125em rgba(255, 255, 255, 0.5), 
+    0 0.5em 0.125em -0.125em rgba(0, 0, 0, 0.2), 
+    0 0 0.1em 0.25em rgba(255, 255, 255, 0.2), 
+    0 0 0 0 rgba(255, 255, 255, 1);
+}
+
+.common-double-border-btn:hover{
+    box-sizing: border-box;
+    transform: scale(0.9);
+    border: 3px double transparent;
+    box-shadow:
+    0 0.125em 0.125em rgba(0, 0, 0, 0.05),
+    0 -0.125em 0.125em rgba(255, 255, 255, 0.5),
+    0 0.15em 0.05em -0.05em rgba(0, 0, 0, 0.25),
+    0 0 0.05em 0.1em rgba(255, 255, 255, 0.5),
+    0 0 0 0 rgba(255, 255, 255, 1);
+}
+
+.common-double-border-btn:active{
+    box-shadow:
+    inset 0 0.125em 0.125em rgba(0, 0, 0, 0.05),
+    inset 0 -0.125em 0.125em rgba(255, 255, 255, 0.5),
+    0 0.15em 0.05em -0.1em rgba(0, 0, 0, 0.25),
+    0 0 0.05em 0.1em inset rgba(255, 255, 255, 0.5),
+    0 0 0 0 rgba(255, 255, 255, 1);
+}
+
+.common-double-border-btn.is-disabled{
+    box-shadow:
+    inset 0 0.125em 0.125em rgba(0, 0, 0, 0.05),
+    inset 0 -0.125em 0.125em rgba(255, 255, 255, 0.5),
+    0 0.25em 0.125em -0.125em rgba(0, 0, 0, 0.2),
+    0 0 0.1em 0.25em inset rgba(255, 255, 255, 0.2),
+    0 0 0 0 rgba(255, 255, 255, 1);
+}
+
+.common-double-border-btn.is-disabled:hover{
+    box-shadow:
+    inset 0 0.125em 0.125em rgba(0, 0, 0, 0.05),
+    inset 0 -0.125em 0.125em rgba(255, 255, 255, 0.5),
+    0 0.15em 0.05em -0.1em rgba(0, 0, 0, 0.25),
+    0 0 0.05em 0.1em inset rgba(255, 255, 255, 0.5),
+    0 0 0 0 rgba(255, 255, 255, 1);
+}
+/* 双线边框按钮 结束*/
+
+/* 输入框样式 开启*/
+.common-input .el-input__wrapper{
+    border-radius: 4px;
+    box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.25),
+  -1px -1px 2px rgba(255, 255, 255, 0.4);
+}
+
+.common-input .el-input__wrapper.is-focus{
+    border-radius: 4px;
+    box-shadow: inset 5px 3px 4px rgba(0, 0, 0, 0.25),
+     -1px -1px 2px rgba(255, 255, 255, 0.4);
+}
+/* 输入框样式 结束*/
+
+/* switch样式 开始*/
+/* 左侧开 */
+.common-switch.is-checked .el-switch__core{
+    box-shadow: inset -4px -4px 8px rgba(255, 255, 255, .6),
+        inset 5px 5px 2px rgba(0, 0, 0, .25);
+}
+
+.common-switch.is-checked .el-switch__core .el-switch__action{
+    box-shadow: -2px -1px 10px #ffffff, 4px 2px 5px #000000;
+}
+/* 右侧开 */
+.common-switch .el-switch__core{
+    box-shadow: inset 4px -4px 8px rgba(255, 255, 255, .6),
+        inset -5px 5px 2px rgba(0, 0, 0, .25);
+}
+
+.common-switch .el-switch__core .el-switch__action{
+    box-shadow: -2px -1px 10px #ffffff, -4px 2px 5px #000000;
+}
+/* switch样式 结束*/
+
+/* 输入框 搜索按钮 合一 */
+.common-header-input-and-btn{
+    padding-right: 10px;
+    padding-left: 10px;
+    display: flex;
+    flex-direction: row;
+}
+
+/* 表格样式 开始*/
+.common-table th.el-table__cell{
+    word-break: break-word;
+    background-color: #f8f8f9 !important;
+    color: #515a6e;
+    height: 40px;
+    font-size: 13px;
+}
+
+/* 表格中 选中框样式 未选中*/
+.common-table .el-checkbox .el-checkbox__inner{
+    transform: scale(1.2);
+    box-shadow:
+    1.5px 1.5px 3px #0e0e0e, 
+    -1.5px -1.5px 3px rgb(95 94 94 / 25%), 
+    inset 0px 0px 0px #0e0e0e, 
+    inset 0px -0px 0px #5f5e5e; 
+}
+
+/* 表格中 选中框样式 选中*/
+.common-table .el-checkbox.is-checked .el-checkbox__inner{
+    transform: scale(1.2);
+    box-sizing: border-box;
+    box-shadow:
+    inset 3px 3px 1px rgba(0, 0, 0, 0.4),
+    inset -2px -2px 1px rgba(255, 255, 255, 0.7);
+}
+/* 表格样式 结束*/
+
+/* 单选样式 开始*/
+/* 单选样式修改 阴影凹凸样式 选中*/
+.common-radio .el-radio.is-checked .el-radio__inner{
+    box-shadow: 
+    inset 3px 3px 1px rgba(0, 0, 0, 0.4),
+    inset -3px -3px 6px rgba(255, 255, 255, 0.7);
+}
+
+/* 单选样式修改 阴影凹凸样式 未选中*/
+.common-radio .el-radio .el-radio__inner{
+    box-shadow: 
+    1.5px 1.5px 3px #0e0e0e, 
+    -1.5px -1.5px 3px rgb(95 94 94 / 25%), 
+    inset 0px 0px 0px #0e0e0e, 
+    inset 0px -0px 0px #5f5e5e; 
+}
+/* 单选样式 结束*/
+
+/* 下拉选择器样式 开始 */
+.common-select .el-select__wrapper{
+    border-radius: 4px;
+    box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.25),
+  -1px -1px 2px rgba(255, 255, 255, 0.4);
+}
+
+.common-select .el-select__wrapper.is-focused{
+    border-radius: 4px;
+    box-shadow: inset 5px 3px 4px rgba(0, 0, 0, 0.25),
+     -1px -1px 2px rgba(255, 255, 255, 0.4);;
+}
+/* 下拉选择器样式 结束 */
