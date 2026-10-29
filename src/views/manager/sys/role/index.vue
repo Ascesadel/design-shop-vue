@@ -1,24 +1,24 @@
 <template>
-  <div class="app-container">
-    <!--搜索框-->
-    <el-row :gutter="20" class="header">
-      <el-col :span="7">
-        <el-input placeholder="请输入角色名..." style="max-width:240px" v-model="queryForm.query" clearable></el-input>
-      </el-col>
-      <el-button type="primary" @click="initRoleList">
-        <Icon :iconHref="'#icon-sousuotianchong-copy'" />&nbsp;&nbsp;搜索
-      </el-button>
-      <el-button type="success" @click="handleDialogValue()">
-        <Icon :iconHref="'#icon-xinjian'" />&nbsp;&nbsp;新增
-      </el-button>
-      <el-popconfirm title="您确定批量删除这些权限角色吗？" @confirm="handleDelete(null)">
-        <template #reference>
-          <el-button type="danger" :disabled="delBtnStatus">
-            <Icon :iconHref="'#icon-shanchu-copy'" />&nbsp;&nbsp;批量删除
-          </el-button>
-        </template>
-      </el-popconfirm>
-    </el-row>
+  <div class="sys-rolr-container">
+    <SearchForm v-model="queryParams" @query="initRoleList">
+      <SearchItem label="角色名">
+        <el-input placeholder="请输入要查询的角色名..." v-model="queryForm.query" clearable></el-input>
+      </SearchItem>
+      <SearchItem >
+        <el-button type="success" @click="handleDialogValue()">
+          <Icon :iconHref="'#icon-xinjian'" />&nbsp;&nbsp;新增
+        </el-button>
+      </SearchItem>
+      <SearchItem >
+        <el-popconfirm title="您确定批量删除这些权限角色吗？" @confirm="handleDelete(null)">
+          <template #reference>
+            <el-button type="danger" :disabled="delBtnStatus">
+              <Icon :iconHref="'#icon-shanchu-copy'" />&nbsp;&nbsp;批量删除
+            </el-button>
+          </template>
+        </el-popconfirm>
+      </SearchItem>
+    </SearchForm>
     <el-table :data="tableData" stripe max-height="500" style="width: 100%" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" />
 
@@ -53,6 +53,8 @@
 import requestUtil, { getServerUrl } from "@/util/request";
 import { ref, reactive, onMounted } from 'vue';
 import Icon from "@/components/Icon.vue";
+import SearchForm from '@/components/HeaderSearchCompont.vue';
+import SearchItem from '@/components/HeaderSearchItemCompont.vue';
 import Dialog from './component/dialog.vue';
 import MenuDialog from './component/menuDialog.vue';
 import { ElMessage, ElMessageBox } from 'element-plus'

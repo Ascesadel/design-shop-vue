@@ -1,41 +1,37 @@
 <template>
-  <div class="app-container">
-    <!--搜索框-->
-    <el-row class="header">
-      <el-col :span="7">
-        <span>用户名：</span>
-        <el-input class="common-input" placeholder="请输入用户名..." style="max-width:240px" v-model="queryForm.query" clearable></el-input>
-      </el-col>
-      <el-col :span="7">
-        <span>店铺名称：</span>
-        <el-input class="common-input" placeholder="请输入店铺名称..." style="max-width:240px" v-model="queryForm.shopName" clearable></el-input>
-      </el-col>
-      <el-col :span="7">
-        <span>联系电话：</span>
-        <el-input class="common-input" placeholder="请输入联系电话..." style="max-width:240px" v-model="queryForm.telephone" clearable></el-input>
-      </el-col>
-      <el-col :span="7">
-        <span>审核状态：</span>
-        <el-select v-model="queryForm.applyStatus" placeholder="请选择审核状态" style="width: 240px">
+  <div class="shop-list-container">
+    <SearchForm v-model="queryParams" @query="initList">
+      <SearchItem label="用户名">
+        <el-input class="common-input" placeholder="请输入用户名..." v-model="queryForm.query" clearable></el-input>
+      </SearchItem>
+      <SearchItem label="店铺名称">
+        <el-input class="common-input" placeholder="请输入店铺名称..." v-model="queryForm.shopName" clearable></el-input>
+      </SearchItem>
+      <SearchItem label="联系电话">
+        <el-input class="common-input" placeholder="请输入联系电话..." v-model="queryForm.telephone" clearable></el-input>
+      </SearchItem>
+      <SearchItem label="审核状态">
+        <el-select v-model="queryForm.applyStatus" placeholder="请选择审核状态" style="width: 240px" clearable>
           <el-option label="待审核" :value="'0'"/>
           <el-option label="通过" :value="'1'"/>
           <el-option label="不通过" :value="'2'"/>
         </el-select>
-      </el-col>
-      <el-button class="common-double-border-btn" type="primary" @click="initList">
-        <Icon :iconHref="'#icon-sousuotianchong-copy'" />&nbsp;&nbsp;搜索
-      </el-button>
-      <el-button class="common-double-border-btn" type="success" @click="handleDialogValue()">
-        <Icon :iconHref="'#icon-xinjian'" />&nbsp;&nbsp;新增
-      </el-button>
-      <!-- <el-popconfirm title="您确定批量删除这些店铺记录吗？会进入回收站。" @confirm="handleDelete(null)">
-        <template #reference>
-          <el-button class="common-double-border-btn" type="danger" :disabled="delBtnStatus">
-            <Icon :iconHref="'#icon-shanchu-copy'" />&nbsp;&nbsp;批量删除
-          </el-button>
-        </template>
-      </el-popconfirm> -->
-    </el-row>
+      </SearchItem>
+      <!-- <SearchItem >
+        <el-popconfirm title="您确定批量删除这些店铺记录吗？会进入回收站。" @confirm="handleDelete(null)">
+          <template #reference>
+            <el-button class="common-double-border-btn" type="danger" :disabled="delBtnStatus">
+              <Icon :iconHref="'#icon-shanchu-copy'" />&nbsp;&nbsp;批量删除
+            </el-button>
+          </template>
+        </el-popconfirm>
+      </SearchItem> -->
+      <SearchItem >
+        <el-button class="common-double-border-btn" type="success" @click="handleDialogValue()">
+          <Icon :iconHref="'#icon-xinjian'" />&nbsp;&nbsp;新增
+        </el-button>
+      </SearchItem>
+    </SearchForm>
 
     <el-tabs v-model="queryForm.isDelete" type="border-card" @tab-change="handlePaneClick">
       <el-tab-pane label="正常" :name="'0'">
@@ -258,6 +254,8 @@
 import requestUtil, { getServerUrl } from "@/util/request";
 import { ref, onMounted} from 'vue';
 import Icon from "@/components/Icon.vue";
+import SearchForm from '@/components/HeaderSearchCompont.vue';
+import SearchItem from '@/components/HeaderSearchItemCompont.vue';
 import Dialog from './component/dialog.vue';
 import Drawer from './component/drawer.vue';
 import { ElMessage } from 'element-plus';

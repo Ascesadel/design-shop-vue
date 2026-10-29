@@ -1,6 +1,6 @@
 <template>
-  <div class="layout-idx">
-    <el-container>
+  <div class="manage-layout-container">
+    <el-container class="layout-container">
       <el-aside width="auto">
         <Aside />
       </el-aside>
@@ -8,7 +8,7 @@
         <el-header style="border-bottom: 1px solid;">
           <Header />
         </el-header>
-        <el-main style="background-color: #f0f2f5;">
+        <el-main class="layout-main-container">
           <router-view></router-view>
         </el-main>
       </el-container>
@@ -22,15 +22,27 @@ import Header from '@/components/header.vue';
 </script>
 <style>
 @import "@/style/common.css";
-.layout-idx {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
+.manage-layout-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  overscroll-behavior: none;
+  color: inherit;
+  box-sizing: border-box;
 }
 
-.el-container{
+.layout-container {
+  width: 100%;
   height: 100%;
+  display: flex;
+  position: relative;
+}
+
+.layout-main-container{
+  display: flex;
+  flex-direction: column;
+  background-color: #f0f2f5;
 }
 </style>

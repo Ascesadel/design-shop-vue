@@ -1,28 +1,23 @@
 <template>
-  <div class="app-container">
-    <!--搜索框-->
-    <el-row class="header">
-      <el-col :span="7">
-        <span>商品名称：</span>
-        <el-input class="common-input" placeholder="请输入商品名称..." style="max-width:240px" v-model="queryForm.goodName" clearable></el-input>
-      </el-col>
-      <el-col :span="7">
-        <span>审核状态：</span>
+  <div class="goods-list-container">
+    <SearchForm v-model="queryParams" @query="initList">
+      <SearchItem label="商品名称">
+        <el-input class="common-input" placeholder="请输入商品名称..." v-model="queryForm.goodName" clearable></el-input>
+      </SearchItem>
+      <SearchItem label="审核状态">
         <el-select v-model="queryForm.auditStatus" clearable placeholder="请选择审核状态" style="width: 240px">
           <el-option label="待审核" :value="'0'"/>
           <el-option label="通过" :value="'1'"/>
           <el-option label="不通过" :value="'2'"/>
         </el-select>
-      </el-col>
-      <el-col :span="7">
-        <span>上架状态：</span>
-        <el-select v-model="queryForm.auditStatus" placeholder="请选择审核状态" style="width: 240px">
+      </SearchItem>
+      <SearchItem label="上架状态">
+        <el-select v-model="queryForm.auditStatus" placeholder="请选择上架状态" style="width: 240px">
           <el-option label="上架" :value="'0'"/>
           <el-option label="下架" :value="'1'"/>
         </el-select>
-      </el-col>
-      <el-col :span="7">
-        <span>商品分类：</span>
+      </SearchItem>
+      <SearchItem label="商品分类">
         <el-cascader
           v-model="selectedCategoryPath"
           :options="categoryTreeList"
@@ -33,14 +28,13 @@
           style="width: 240px"
           @change="handleCascaderChange"
         />
-      </el-col>
-      <el-button class="common-double-border-btn" type="primary" @click="initList">
-        <Icon :iconHref="'#icon-sousuotianchong-copy'" />&nbsp;&nbsp;搜索
-      </el-button>
-      <el-button class="common-double-border-btn" type="success" @click="handleAdd">
-        <Icon :iconHref="'#icon-sousuotianchong-copy'" />&nbsp;&nbsp;新增
-      </el-button>
-    </el-row>
+      </SearchItem>
+      <SearchItem >
+        <el-button class="common-double-border-btn" type="success" @click="handleAdd">
+          <Icon :iconHref="'#icon-sousuotianchong-copy'" />&nbsp;&nbsp;新增
+        </el-button>
+      </SearchItem>
+    </SearchForm>
 
     <el-tabs v-model="queryForm.isDelete" type="border-card" @tab-change="handlePaneClick">
       <el-tab-pane label="出售中的商品" :name="'0'">
@@ -199,6 +193,8 @@ import updateDrawer from './component/updateSkuDrawer.vue';
 import { ElMessage } from 'element-plus';
 import store from '@/store';
 import { useRouter } from 'vue-router';
+import SearchForm from '@/components/HeaderSearchCompont.vue';
+import SearchItem from '@/components/HeaderSearchItemCompont.vue';
 
 const tableData = ref([]);
 const total = ref(0)

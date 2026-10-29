@@ -1,21 +1,19 @@
 <template>
-  <div class="app-container">
-    <!--搜索框-->
-    <el-row :gutter="20" class="header">
-      <el-col :span="7">
-        <el-input placeholder="请输入要查询的用户名..." style="max-width:240px" v-model="queryForm.query" clearable></el-input>
-      </el-col>
-      <el-button type="primary" @click="initLoginInfoList">
-        <Icon :iconHref="'#icon-sousuotianchong-copy'" />&nbsp;&nbsp;搜索
-      </el-button>
-      <el-popconfirm title="您确定批量删除这些日志记录吗？" @confirm="handleDelete(null)">
-        <template #reference>
-          <el-button type="danger" :disabled="delBtnStatus">
-            <Icon :iconHref="'#icon-shanchu-copy'" />&nbsp;&nbsp;批量删除
-          </el-button>
-        </template>
-      </el-popconfirm>
-    </el-row>
+  <div class="sys-log-info-container">
+    <SearchForm v-model="queryParams" @query="initLoginInfoList">
+      <SearchItem label="用户名">
+        <el-input placeholder="请输入要查询的用户名..." v-model="queryForm.query" clearable></el-input>
+      </SearchItem>
+      <SearchItem >
+        <el-popconfirm title="您确定批量删除这些日志记录吗？" @confirm="handleDelete(null)">
+          <template #reference>
+            <el-button type="danger" :disabled="delBtnStatus">
+              <Icon :iconHref="'#icon-shanchu-copy'" />&nbsp;&nbsp;批量删除
+            </el-button>
+          </template>
+        </el-popconfirm>
+      </SearchItem>
+    </SearchForm>
     <el-table :data="tableData" stripe max-height="500px" style="width: 100%" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" />
       <el-table-column prop="userName" label="用户名" show-overflow-tooltip width="200" align="center" />
@@ -50,6 +48,8 @@
 import requestUtil, { getServerUrl } from "@/util/request";
 import { ref, reactive, onMounted } from 'vue';
 import Icon from "@/components/Icon.vue";
+import SearchForm from '@/components/HeaderSearchCompont.vue';
+import SearchItem from '@/components/HeaderSearchItemCompont.vue';
 import { ElMessage, ElMessageBox } from 'element-plus'
 import store from "@/store";
 

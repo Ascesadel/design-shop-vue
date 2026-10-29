@@ -1,24 +1,24 @@
 <template>
-  <div class="app-container">
-    <!--搜索框-->
-    <el-row :gutter="20" class="header">
-      <el-col :span="7">
-        <el-input placeholder="请输入要查询的用户名..." style="max-width:240px" v-model="queryForm.query" clearable></el-input>
-      </el-col>
-      <el-button type="primary" @click="initLogList">
-        <Icon :iconHref="'#icon-sousuotianchong-copy'" />&nbsp;&nbsp;搜索
-      </el-button>
-      <el-popconfirm title="您确定批量删除这些日志记录吗？" @confirm="handleDelete(null)">
-        <template #reference>
-          <el-button type="danger" :disabled="delBtnStatus">
-            <Icon :iconHref="'#icon-shanchu-copy'" />&nbsp;&nbsp;批量删除
-          </el-button>
-        </template>
-      </el-popconfirm>
-      <el-button text @click="columnVisible = true">
+  <div class="sys-log-container">
+    <SearchForm v-model="queryParams" @query="initLogList">
+      <SearchItem label="用户名">
+        <el-input placeholder="请输入要查询的用户名..." v-model="queryForm.query" clearable></el-input>
+      </SearchItem>
+      <SearchItem >
+        <el-popconfirm title="您确定批量删除这些日志记录吗？" @confirm="handleDelete(null)">
+          <template #reference>
+            <el-button type="danger" :disabled="delBtnStatus">
+              <Icon :iconHref="'#icon-shanchu-copy'" />&nbsp;&nbsp;批量删除
+            </el-button>
+          </template>
+        </el-popconfirm>
+      </SearchItem>
+      <SearchItem >
+        <el-button text @click="columnVisible = true">
         <Icon :iconHref="'#icon-shezhi'" />&nbsp;&nbsp;隐藏
       </el-button>
-    </el-row>
+      </SearchItem>
+    </SearchForm>
     <el-table :data="tableData" max-height="500" style="width: 100%" @selection-change="handleSelectionChange" :row-class-name="tableRowClassName">
       <el-table-column type="selection" width="55" />
       <el-table-column prop="userName" label="用户名" show-overflow-tooltip width="200" align="center" />
@@ -74,6 +74,8 @@
 import requestUtil, { getServerUrl } from "@/util/request";
 import { ref, reactive, onMounted } from 'vue';
 import Icon from "@/components/Icon.vue";
+import SearchForm from '@/components/HeaderSearchCompont.vue';
+import SearchItem from '@/components/HeaderSearchItemCompont.vue';
 import { ElMessage, ElMessageBox } from 'element-plus'
 import store from "@/store";
 /**带状态表格 */

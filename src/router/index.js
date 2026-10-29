@@ -90,6 +90,12 @@ const routes = [
         name: 'address list',
         component: () => import('../views/manager/address/list/index.vue')
       },
+
+      {
+        path: '/order/detail/list',
+        name: 'order detail list',
+        component: () => import('../views/manager/order/detailList/index.vue')
+      },
     ]
   },
   {

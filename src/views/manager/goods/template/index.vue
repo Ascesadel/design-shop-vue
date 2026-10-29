@@ -1,32 +1,29 @@
 <template>
-  <div class="app-container">
-    <!--搜索框-->
-    <el-row class="header">
-
-      <el-col :span="7">
-        <span>店铺：</span>
-        <el-select v-model="queryForm.shopId" filterable clearable placeholder="请选择对应店铺" style="width: 240px">
+  <div class="goods-template-container">
+    <SearchForm v-model="queryParams" @query="initList">
+      <SearchItem label="店铺">
+        <el-select v-model="queryForm.shopId" filterable clearable placeholder="请选择对应店铺">
           <el-option v-for="item in shopList" :key="item.id" :label="item.shopName" :value="item.id" />
         </el-select>
-      </el-col>
-      <el-col :span="7">
-        <span>规格名称：</span>
-        <el-input class="common-input" placeholder="请输入规格名称..." style="max-width:240px" v-model="queryForm.keyName" clearable></el-input>
-      </el-col>
-      <el-button class="common-double-border-btn" type="primary" @click="initList">
-        <Icon :iconHref="'#icon-sousuotianchong-copy'" />&nbsp;&nbsp;搜索
-      </el-button>
-      <el-button class="common-double-border-btn" type="success" @click="handleDialogValue()">
-        <Icon :iconHref="'#icon-xinjian'" />&nbsp;&nbsp;新增
-      </el-button>
-      <el-popconfirm title="您确定批量删除这些商品规格吗(包括规格值和规格属性)？" @confirm="handleDelete(null)">
-        <template #reference>
-          <el-button class="common-double-border-btn" type="danger" :disabled="delBtnStatus">
-            <Icon :iconHref="'#icon-shanchu-copy'" />&nbsp;&nbsp;批量删除
-          </el-button>
-        </template>
-      </el-popconfirm>
-    </el-row>
+      </SearchItem>
+      <SearchItem label="规格名称">
+        <el-input class="common-input" placeholder="请输入规格名称..." v-model="queryForm.keyName" clearable></el-input>
+      </SearchItem>
+      <SearchItem >
+        <el-button class="common-double-border-btn" type="success" @click="handleDialogValue()">
+          <Icon :iconHref="'#icon-xinjian'" />&nbsp;&nbsp;新增
+        </el-button>
+      </SearchItem>
+      <SearchItem >
+        <el-popconfirm title="您确定批量删除这些商品规格吗(包括规格值和规格属性)？" @confirm="handleDelete(null)">
+          <template #reference>
+            <el-button class="common-double-border-btn" type="danger" :disabled="delBtnStatus">
+              <Icon :iconHref="'#icon-shanchu-copy'" />&nbsp;&nbsp;批量删除
+            </el-button>
+          </template>
+        </el-popconfirm>
+      </SearchItem>
+    </SearchForm>
 
     <el-table :data="tableData" stripe max-height="500" style="width: 100%" @selection-change="handleSelectionChange" row-key="id" :tree-props="{ children: 'children', hasChildren: 'hasChildren' }">
       <el-table-column type="selection" width="55" />
@@ -53,8 +50,10 @@
 </template>
 <script setup>
 import requestUtil, { getServerUrl } from "@/util/request";
-import { ref, onMounted} from 'vue';
+import { ref, computed, onMounted} from 'vue';
 import Icon from "@/components/Icon.vue";
+import SearchForm from '@/components/HeaderSearchCompont.vue';
+import SearchItem from '@/components/HeaderSearchItemCompont.vue';
 import Dialog from './component/dialog.vue';
 import { ElMessage } from 'element-plus';
 import store from '@/store';

@@ -1,55 +1,41 @@
 <template>
-  <div class="app-container">
-    <!--搜索框-->
-    <el-row class="header">
-
-      <el-col :span="9">
-        <span>店铺：</span>
+  <div class="goods-log-container">
+    <SearchForm v-model="queryParams" @query="initList">
+      <SearchItem label="店铺">
         <el-select v-model="queryForm.shopId" filterable clearable placeholder="请选择对应店铺" style="width: 240px">
           <el-option v-for="item in shopList" :key="item.id" :label="item.shopName" :value="item.id" />
         </el-select>
-      </el-col>
-      <el-col :span="9">
-        <span>商品：</span>
+      </SearchItem>
+      <SearchItem label="店铺联系电话">
         <el-select v-model="queryForm.query" filterable clearable placeholder="请选择对应商品" style="width: 240px">
           <el-option v-for="item in goodsList" :key="item.id" :label="item.goodName" :value="item.id" />
         </el-select>
-      </el-col>
-      <el-col :span="9">
-        <span>店铺联系电话：</span>
+      </SearchItem>
+      <SearchItem label="创建者用户名">
         <el-input class="common-input" placeholder="请输入店铺联系电话..." style="max-width:240px" v-model="queryForm.userPhone" clearable></el-input>
-      </el-col>
-      <el-col :span="7">
-        <span>创建者用户名：</span>
+      </SearchItem>
+      <SearchItem label="创建者昵称">
         <el-input class="common-input" placeholder="请输入店铺创建者用户名..." style="max-width:240px" v-model="queryForm.userName" clearable></el-input>
-      </el-col>
-      <el-col :span="7">
-        <span>创建者昵称：</span>
+      </SearchItem>
+      <SearchItem label="创建者联系电话">
         <el-input class="common-input" placeholder="请输入店铺创建者昵称..." style="max-width:240px" v-model="queryForm.nickName" clearable></el-input>
-      </el-col>
-      <el-col :span="8">
-        <span>创建者联系电话：</span>
-        <el-input class="common-input" placeholder="请输入店铺创建者联系电话..." style="max-width:240px" v-model="queryForm.shopPhone" clearable></el-input>
-      </el-col>
-      <el-col :span="7">
-        <span>操作最早时间：</span>
+      </SearchItem>
+      <SearchItem label="操作最早时间">
         <el-date-picker v-model="queryForm.startTime" type="datetime" placeholder="操作最早时间"format="YYYY-MM-DD HH:mm:ss" value-format="YYYY-MM-DD HH:mm:ss"/>
-      </el-col>
-      <el-col :span="7">
-        <span>操作最晚时间：</span>
+      </SearchItem>
+      <SearchItem label="操作最晚时间">
         <el-date-picker v-model="queryForm.endTime" type="datetime" placeholder="操作最晚时间"format="YYYY-MM-DD HH:mm:ss" value-format="YYYY-MM-DD HH:mm:ss"/>
-      </el-col>
-      <el-button class="common-double-border-btn" type="primary" @click="initList">
-        <Icon :iconHref="'#icon-sousuotianchong-copy'" />&nbsp;&nbsp;搜索
-      </el-button>
-      <el-popconfirm title="您确定批量删除这些商品操作记录吗？" @confirm="handleDelete(null)">
-        <template #reference>
-          <el-button class="common-double-border-btn" type="danger" :disabled="delBtnStatus">
-            <Icon :iconHref="'#icon-shanchu-copy'" />&nbsp;&nbsp;批量删除
-          </el-button>
-        </template>
-      </el-popconfirm>
-    </el-row>
+      </SearchItem>
+      <SearchItem >
+        <el-popconfirm title="您确定批量删除这些商品操作记录吗？" @confirm="handleDelete(null)">
+          <template #reference>
+            <el-button class="common-double-border-btn" type="danger" :disabled="delBtnStatus">
+              <Icon :iconHref="'#icon-shanchu-copy'" />&nbsp;&nbsp;批量删除
+            </el-button>
+          </template>
+        </el-popconfirm>
+      </SearchItem>
+    </SearchForm>
 
     <el-table :data="tableData" stripe max-height="500" style="width: 100%" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" />
@@ -134,6 +120,8 @@ import Icon from "@/components/Icon.vue";
 import Dialog from './component/dialog.vue';
 import { ElMessage } from 'element-plus';
 import store from '@/store';
+import SearchForm from '@/components/HeaderSearchCompont.vue';
+import SearchItem from '@/components/HeaderSearchItemCompont.vue';
 
 const tableData = ref([]);
 const total = ref(0)

@@ -40,6 +40,34 @@
       </el-popconfirm>
     </el-row>
 
+    <SearchForm v-model="queryParams" @query="initList">
+      <SearchItem label="用户编号">
+        <el-input class="common-input" v-model="queryForm.userSn" placeholder="请输入用户编号..." clearable/>
+      </SearchItem>
+      <SearchItem label="用户名">
+        <el-input class="common-input" v-model="queryForm.userName" placeholder="请输入用户名..." clearable/>
+      </SearchItem>
+      <SearchItem label="收货人姓名">
+        <el-input class="common-input" v-model="queryForm.consigneeName" placeholder="请输入收货人姓名..." clearable/>
+      </SearchItem>
+      <SearchItem label="地址备注">
+        <el-input class="common-input" v-model="queryForm.addressMemo" placeholder="请输入地址备注..." clearable/>
+      </SearchItem>
+      <SearchItem label="默认地址状态">
+        <el-select v-model="queryForm.isDefault" placeholder="请选择默认地址状态" clearable>
+          <el-option label="非默认" :value="'0'"/>
+          <el-option label="默认地址" :value="'1'"/>
+        </el-select>
+      </SearchItem>
+      <el-popconfirm title="您确定批量删除这些收货地址吗？会进入回收站。" @confirm="handleDelete(null)">
+        <template #reference>
+          <el-button class="common-double-border-btn" type="danger" :disabled="delBtnStatus">
+            <Icon :iconHref="'#icon-shanchu-copy'" />&nbsp;&nbsp;批量删除
+          </el-button>
+        </template>
+      </el-popconfirm>
+    </SearchForm>
+
     <el-table :data="tableData" stripe max-height="500" style="width: 100%" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" />
       <el-table-column prop="addressSn" label="地址编号" show-overflow-tooltip width="100" align="center" />
@@ -74,10 +102,12 @@
 </template>
 <script setup>
 import requestUtil, { getServerUrl } from "@/util/request";
-import { ref, onMounted} from 'vue';
+import { ref, onMounted, reactive} from 'vue';
 import Icon from "@/components/Icon.vue";
 import Dialog from './component/dialog.vue';
 import { ElMessage } from 'element-plus';
+import SearchForm from '@/components/HeaderSearchCompont.vue';
+import SearchItem from '@/components/HeaderSearchItemCompont.vue';
 
 const tableData = ref([]);
 const total = ref(0)
@@ -89,6 +119,14 @@ const queryForm = ref({
   isDefault: '',
   pageNum: 1,
   pageSize: 15
+})
+
+const queryParams = reactive({
+  userSn: '',
+  userName: '',
+  addressMemo: '',
+  consigneeName: '',
+  isDefault: '',
 })
 
 /**

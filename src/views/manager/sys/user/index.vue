@@ -1,28 +1,29 @@
 <template>
-  <div class="app-container">
-    <!--搜索框-->
-    <el-row :gutter="20" class="header">
-      <el-col :span="7">
-        <span>用户名：</span>
-        <el-input class="common-input" placeholder="请输入用户名..." style="max-width:240px" v-model="queryForm.query" clearable></el-input>
-      </el-col>
-      <el-button class="common-double-border-btn" type="primary" @click="initUserList">
-        <Icon :iconHref="'#icon-sousuotianchong-copy'" />&nbsp;&nbsp;搜索
-      </el-button>
-      <el-button class="common-double-border-btn" type="success" @click="handleDialogValue()">
-        <Icon :iconHref="'#icon-xinjian'" />&nbsp;&nbsp;新增
-      </el-button>
-      <el-popconfirm title="您确定批量删除这些记录吗？" @confirm="handleDelete(null)">
-        <template #reference>
-          <el-button class="common-double-border-btn" type="danger" :disabled="delBtnStatus">
-            <Icon :iconHref="'#icon-shanchu-copy'" />&nbsp;&nbsp;批量删除
-          </el-button>
-        </template>
-      </el-popconfirm>
-      <el-button class="common-double-border-btn" text @click="columnVisible = true">
-        <Icon :iconHref="'#icon-shezhi'" />&nbsp;&nbsp;隐藏
-      </el-button>
-    </el-row>
+  <div class="sys-user-container">
+    <SearchForm v-model="queryParams" @query="initUserList">
+      <SearchItem label="角色名">
+        <el-input class="common-input" placeholder="请输入用户名..." v-model="queryForm.query" clearable></el-input>
+      </SearchItem>
+      <SearchItem >
+        <el-button class="common-double-border-btn" type="success" @click="handleDialogValue()">
+          <Icon :iconHref="'#icon-xinjian'" />&nbsp;&nbsp;新增
+        </el-button>
+      </SearchItem>
+      <SearchItem >
+        <el-popconfirm title="您确定批量删除这些记录吗？" @confirm="handleDelete(null)">
+          <template #reference>
+            <el-button class="common-double-border-btn" type="danger" :disabled="delBtnStatus">
+              <Icon :iconHref="'#icon-shanchu-copy'" />&nbsp;&nbsp;批量删除
+            </el-button>
+          </template>
+        </el-popconfirm>
+      </SearchItem>
+      <SearchItem >
+        <el-button class="common-double-border-btn" text @click="columnVisible = true">
+          <Icon :iconHref="'#icon-shezhi'" />&nbsp;&nbsp;隐藏
+        </el-button>
+      </SearchItem>
+    </SearchForm>
     <el-table :data="tableData" class="common-table" stripe max-height="500" style="width: 100%" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" />
       <el-table-column prop="img" label="头像" width="80" align="center" v-if="showColumn.img">
@@ -106,6 +107,8 @@
 import requestUtil, { getServerUrl } from "@/util/request";
 import { ref, reactive, onMounted, watch, h } from 'vue';
 import Icon from "@/components/Icon.vue";
+import SearchForm from '@/components/HeaderSearchCompont.vue';
+import SearchItem from '@/components/HeaderSearchItemCompont.vue';
 import Dialog from './component/dialog.vue';
 import RoleDialog from './component/roleDialog.vue';
 import { ElMessage, ElMessageBox, ElNotification } from 'element-plus';

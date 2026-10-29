@@ -1,33 +1,30 @@
 <template>
-  <div class="app-container">
-    <!--搜索框-->
-    <el-row class="header">
-
-      <el-col :span="7">
-        <span>分类状态：</span>
-        <el-select v-model="queryForm.isShow" clearable placeholder="请选择分类状态" style="max-width: 240px">
+  <div class="goods-category-container">
+    <SearchForm v-model="queryParams" @query="initList">
+      <SearchItem label="分类状态">
+        <el-select v-model="queryForm.isShow" clearable placeholder="请选择分类状态">
           <el-option label="显示" :value="'1'" />
           <el-option label="隐藏" :value="'0'" />
         </el-select>
-      </el-col>
-      <el-col :span="7">
-        <span>分类名称：</span>
-        <el-input class="common-input" placeholder="请输入分类名称..." style="max-width:240px" v-model="queryForm.categoryName" clearable></el-input>
-      </el-col>
-      <el-button class="common-double-border-btn" type="primary" @click="initList">
-        <Icon :iconHref="'#icon-sousuotianchong-copy'" />&nbsp;&nbsp;搜索
-      </el-button>
-      <el-button class="common-double-border-btn" type="success" @click="handleDialogValue()">
-        <Icon :iconHref="'#icon-xinjian'" />&nbsp;&nbsp;新增
-      </el-button>
-      <el-popconfirm title="您确定批量删除这些商品分类吗？" @confirm="handleDelete(null)">
-        <template #reference>
-          <el-button class="common-double-border-btn" type="danger" :disabled="delBtnStatus">
-            <Icon :iconHref="'#icon-shanchu-copy'" />&nbsp;&nbsp;批量删除
-          </el-button>
-        </template>
-      </el-popconfirm>
-    </el-row>
+      </SearchItem>
+      <SearchItem label="分类名称">
+        <el-input class="common-input" placeholder="请输入分类名称..." v-model="queryForm.categoryName" clearable></el-input>
+      </SearchItem>
+      <SearchItem >
+        <el-button class="common-double-border-btn" type="success" @click="handleDialogValue()">
+          <Icon :iconHref="'#icon-xinjian'" />&nbsp;&nbsp;新增
+        </el-button>
+      </SearchItem>
+      <SearchItem >
+        <el-popconfirm title="您确定批量删除这些商品分类吗？" @confirm="handleDelete(null)">
+          <template #reference>
+            <el-button class="common-double-border-btn" type="danger" :disabled="delBtnStatus">
+              <Icon :iconHref="'#icon-shanchu-copy'" />&nbsp;&nbsp;批量删除
+            </el-button>
+          </template>
+        </el-popconfirm>
+      </SearchItem>
+    </SearchForm>
 
     <el-table :data="tableData" stripe max-height="500" style="width: 100%" @selection-change="handleSelectionChange" row-key="id" default-expand-all :tree-props="{ children: 'children', hasChildren: 'hasChildren' }">
       <el-table-column type="selection" width="55" />
@@ -104,6 +101,8 @@ import Icon from "@/components/Icon.vue";
 import Dialog from './component/dialog.vue';
 import { ElMessage } from 'element-plus';
 import store from '@/store';
+import SearchForm from '@/components/HeaderSearchCompont.vue';
+import SearchItem from '@/components/HeaderSearchItemCompont.vue';
 
 const tableData = ref([]);
 

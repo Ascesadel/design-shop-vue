@@ -7,14 +7,14 @@
     "build": "vue-cli-service build"
   },
   "dependencies": {
-    "@wangeditor/editor": "^5.1.23",
-    "@wangeditor/editor-for-vue": "^5.1.12",
-    "axios": "^1.13.6",
-    "element-china-area-data": "^6.1.0",
-    "element-plus": "^2.13.5",
-    "js-cookie": "^3.0.5",
-    "nprogress": "^0.2.0",
-    "sortablejs": "^1.15.7",
+    "@wangeditor/editor": "~5.1.23",
+    "@wangeditor/editor-for-vue": "~5.1.12",
+    "axios": "~1.13.6",
+    "element-china-area-data": "~6.1.0",
+    "element-plus": "~2.13.5",
+    "js-cookie": "~3.0.5",
+    "nprogress": "~0.2.0",
+    "sortablejs": "~1.15.7",
     "vue": "^3.2.13",
     "vue-router": "^4.0.3",
     "vuex": "^4.0.0"
