@@ -1,0 +1,429 @@
+/* ============================================================
+ * P5R LIGHT THEME · CHECKOUT
+ * 确认订单（orderGenerate）
+ * ============================================================ */
+
+.p5-checkout {
+  padding: 32px clamp(20px, 5vw, 72px) 0;
+}
+
+.p5-checkout__hero {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.p5-checkout__hero-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.p5-checkout__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
+  gap: 24px;
+  max-width: 1240px;
+  align-items: start;
+}
+
+.p5-checkout__main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* ---------- 地址选择 ---------- */
+.p5-checkout__address {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  background: var(--p5-paper-3);
+  border: var(--p5-line) solid var(--p5-ink);
+  border-left: 7px solid var(--p5-red);
+  box-shadow: 4px 4px 0 var(--p5-paper-4);
+}
+
+.p5-checkout__address-label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: var(--p5-ink);
+}
+
+.p5-checkout__address-label em {
+  font-style: normal;
+  font-family: var(--p5-font-display);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--p5-red);
+}
+
+.p5-checkout__select {
+  width: 340px;
+  max-width: 100%;
+}
+
+/* ---------- 商品卡 ---------- */
+.p5-checkout__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.p5-checkout-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 18px;
+  background: var(--p5-paper-2);
+  border: var(--p5-line) solid var(--p5-ink);
+  box-shadow: 4px 4px 0 var(--p5-paper-4);
+  transition: all 0.28s var(--p5-ease);
+}
+
+.p5-checkout-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0 var(--p5-red);
+}
+
+.p5-checkout-card__media {
+  flex-shrink: 0;
+  width: 96px;
+  height: 96px;
+  padding: 4px;
+  background: var(--p5-paper-3);
+  border: var(--p5-line) solid var(--p5-ink);
+}
+
+.p5-checkout-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.1);
+  transition: filter 0.35s var(--p5-ease);
+}
+
+.p5-checkout-card:hover .p5-checkout-card__img {
+  filter: grayscale(0);
+}
+
+.p5-checkout-card__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.p5-checkout-card__name {
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--p5-ink);
+  word-break: break-word;
+}
+
+.p5-checkout-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--p5-ink-mute);
+}
+
+.p5-checkout-card__meta span {
+  padding: 3px 10px;
+  background: var(--p5-paper);
+  border: 1px solid var(--p5-paper-4);
+}
+
+.p5-checkout-card__meta b {
+  font-family: var(--p5-font-display);
+  font-size: 14px;
+  color: var(--p5-red);
+}
+
+.p5-checkout-card__stamp {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  font-family: var(--p5-font-display);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  color: var(--p5-ink);
+  opacity: 0.28;
+  transform: rotate(-6deg);
+}
+
+/* ---------- 数量调节 / 删除 ------------- */
+.p5-checkout-card__ops {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.p5-qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  background: var(--p5-paper);
+  border: var(--p5-line) solid var(--p5-ink);
+}
+
+.p5-qty__btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: var(--p5-ink);
+  color: var(--p5-paper-2);
+  font-family: var(--p5-font-display);
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--p5-dur) var(--p5-ease);
+}
+
+.p5-qty__btn:hover:not(:disabled) {
+  background: var(--p5-red);
+}
+
+.p5-qty__btn:disabled {
+  background: var(--p5-paper-4);
+  color: var(--p5-ink-mute);
+  cursor: not-allowed;
+}
+
+.p5-qty__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 30px;
+  padding: 0 8px;
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--p5-ink);
+}
+
+.p5-checkout-card__subtotal {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--p5-ink-mute);
+}
+
+.p5-checkout-card__subtotal b {
+  font-family: var(--p5-font-display);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: var(--p5-ink);
+}
+
+.p5-checkout-card__remove {
+  flex-shrink: 0;
+  align-self: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: var(--p5-line) solid var(--p5-ink);
+  background: var(--p5-paper);
+  color: var(--p5-ink);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  transition: all var(--p5-dur) var(--p5-ease);
+}
+
+.p5-checkout-card__remove:hover {
+  background: var(--p5-red);
+  border-color: var(--p5-red);
+  color: var(--p5-paper-2);
+  box-shadow: 3px 3px 0 var(--p5-ink);
+}
+
+.p5-checkout__empty {
+  padding: 26px 18px;
+  text-align: center;
+  border: 2px dashed var(--p5-ink-line);
+  background: var(--p5-paper-3);
+  font-family: var(--p5-font-display);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--p5-ink-mute);
+}
+
+/* ---------- 金额汇总 ---------- */
+.p5-checkout__totals {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 2px solid var(--p5-ink);
+}
+
+.p5-checkout__totals-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--p5-ink-mute);
+}
+
+.p5-checkout__totals-row b {
+  font-family: var(--p5-font-display);
+  font-size: 16px;
+  color: var(--p5-ink);
+}
+
+.p5-checkout__totals-row--grand {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--p5-ink-line);
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--p5-ink);
+}
+
+.p5-checkout__totals-row--grand b {
+  font-size: 24px;
+  color: var(--p5-red);
+}
+
+/* ---------- 摘要 ---------- */
+.p5-checkout__summary {
+  position: sticky;
+  top: 110px;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background: var(--p5-paper-2);
+  border: var(--p5-border-bold);
+  border-top: 6px solid var(--p5-red);
+  box-shadow: var(--p5-shadow);
+}
+
+.p5-checkout__summary-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--p5-ink);
+}
+
+.p5-checkout__summary-head span {
+  font-family: var(--p5-font-display);
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  color: var(--p5-ink);
+}
+
+.p5-checkout__summary-head em {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--p5-ink-mute);
+}
+
+.p5-checkout__address-info {
+  padding: 8px 0 0;
+}
+
+.p5-checkout .el-descriptions__table {
+  border-collapse: collapse;
+  background: var(--p5-paper);
+}
+
+.p5-checkout .el-descriptions__table.is-bordered .el-descriptions__cell {
+  border: 1px solid var(--p5-ink-line);
+}
+
+.p5-checkout .el-descriptions__label {
+  background: var(--p5-paper-3) !important;
+  color: var(--p5-ink) !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.06em;
+}
+
+.p5-checkout .el-descriptions__content {
+  color: var(--p5-ink-soft);
+  font-weight: 600;
+  background: var(--p5-paper-2) !important;
+}
+
+/* 未选地址时保持占位 */
+.p5-checkout .el-descriptions__content:empty::after {
+  content: "—";
+  color: var(--p5-ink-mute);
+}
+
+.p5-checkout .el-divider {
+  margin: 4px 0 16px;
+}
+
+.p5-checkout__submit {
+  width: 100%;
+  margin-top: 18px;
+  padding: 14px 20px;
+  font-size: 14px;
+  transform: none;
+}
+
+.p5-checkout__submit:hover {
+  transform: translate(-3px, -3px);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1024px) {
+  .p5-checkout__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .p5-checkout__summary {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .p5-checkout {
+    padding: 18px 14px 0;
+  }
+
+  .p5-checkout__address {
+    padding: 12px;
+  }
+
+  .p5-checkout__select {
+    width: 100%;
+  }
+
+  .p5-checkout-card__media {
+    width: 74px;
+    height: 74px;
+  }
+
+  .p5-checkout-card__name {
+    font-size: 15px;
+  }
+}

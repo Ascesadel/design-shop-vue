@@ -1,0 +1,112 @@
+/* ============================================================
+ * P5R LIGHT THEME · DESIGN TOKENS
+ * 女神异闻录5 皇家版视觉语言 · 浅色适配版
+ * 所有前台页面共享此令牌，页面样式只允许引用变量，不写死颜色
+ * ============================================================ */
+
+:root {
+  /* ---- 纸面 / 底色（浅色主调：纯白主区 + 中性灰辅助）---- */
+  --p5-paper: #ffffff;          /* 页面底色 / 主内容区 */
+  --p5-paper-2: #ffffff;        /* 卡片 / 面板 */
+  --p5-paper-3: #f4f4f6;        /* 次级块面 */
+  --p5-paper-4: #e3e3e8;        /* 边框内衬 / 分隔块 */
+  --p5-paper-5: #fafafa;        /* 悬停提亮 */
+
+  /* ---- 墨色（只用于文字、描边、硬投影）---- */
+  --p5-ink: #17171c;            /* 主文字 / 粗描边 */
+  --p5-ink-2: #2c2c34;          /* 次级描边 */
+  --p5-ink-soft: #55555f;       /* 辅助文字 */
+  --p5-ink-mute: #8b8b94;       /* 弱化信息 */
+  --p5-ink-ghost: rgba(23, 23, 28, 0.08);   /* 网点 / 斜纹底 */
+  --p5-ink-line: rgba(23, 23, 28, 0.16);   /* 细线 */
+
+  /* ---- P5 红（降饱和浅色化，仅做强调）---- */
+  --p5-red: #d92437;            /* 主强调色 */
+  --p5-red-deep: #a81624;       /* 深一档，用于层叠 */
+  --p5-red-light: #e8495a;      /* 悬停提亮 */
+  --p5-red-soft: #f7dfe0;       /* 红色浅底 */
+  --p5-red-ghost: rgba(217, 36, 55, 0.08);
+  --p5-red-line: rgba(217, 36, 55, 0.28);
+
+  /* ---- 辅色（少量点缀，保持清爽）---- */
+  --p5-yellow: #e9a922;
+  --p5-yellow-soft: #fdf1d3;
+  --p5-cyan: #2a7f8f;
+  --p5-cyan-soft: #e0eff1;
+
+  /* ---- 描边 / 硬投影 ---- */
+  --p5-line: 2px;
+  --p5-line-bold: 3px;
+  --p5-line-heavy: 5px;
+  --p5-border: var(--p5-line) solid var(--p5-ink);
+  --p5-border-bold: var(--p5-line-bold) solid var(--p5-ink);
+  --p5-shadow: 6px 6px 0 var(--p5-ink);
+  --p5-shadow-sm: 4px 4px 0 var(--p5-ink);
+  --p5-shadow-lg: 10px 10px 0 var(--p5-ink);
+  --p5-shadow-red: 6px 6px 0 var(--p5-red);
+  --p5-shadow-paper: 6px 6px 0 var(--p5-paper-4);
+  --p5-shadow-inset: inset 0 -3px 0 var(--p5-red-soft);
+
+  /* ---- 分割线（顶部 / 页脚统一引用）---- */
+  --p5-rule: var(--p5-ink);
+  --p5-rule-inverse: rgba(246, 242, 232, 0.28);
+  --p5-rule-accent: var(--p5-red);
+  --p5-rule-size: 4px;
+  --p5-rule-accent-width: 220px;
+
+  /* ---- 页脚（深色收尾）---- */
+  --p5-footer-bg: #161619;
+  --p5-footer-panel: #1f1f24;
+  --p5-footer-ink: #f6f2e8;
+  --p5-footer-ink-soft: rgba(246, 242, 232, 0.72);
+  --p5-footer-ink-mute: rgba(246, 242, 232, 0.45);
+  --p5-footer-line: rgba(246, 242, 232, 0.18);
+  --p5-footer-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
+
+  /* ---- 倾斜 / 异形裁切（P5 的动感来源）---- */
+  --p5-skew: -8deg;
+  --p5-skew-strong: -12deg;
+  --p5-skew-soft: -4deg;
+  --p5-skew-reverse: 8deg;
+
+  /* 斜切角标签：上宽下窄 */
+  --p5-clip-tag: polygon(0 0, 100% 0, 94% 100%, 5% 100%);
+  /* 面板：右上 / 左下切角 */
+  --p5-clip-panel: polygon(
+    0 0,
+    calc(100% - 20px) 0,
+    100% 20px,
+    100% 100%,
+    20px 100%,
+    0 calc(100% - 20px)
+  );
+  /* 按钮：四角小斜切 */
+  --p5-clip-btn: polygon(
+    9px 0,
+    100% 0,
+    100% calc(100% - 9px),
+    calc(100% - 9px) 100%,
+    0 100%,
+    0 9px
+  );
+  /* 角标贴纸：不规则四边形 */
+  --p5-clip-sticker: polygon(0 0, 100% 8%, 92% 100%, 4% 92%);
+  /* 顶部斜切条 */
+  --p5-clip-band: polygon(0 0, 100% 0, 100% 100%, 0 74%);
+
+  /* ---- 排版 ---- */
+  --p5-font-display: "Impact", "Arial Black", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --p5-font-body: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  --p5-tracking: 0.08em;
+  --p5-tracking-wide: 0.22em;
+
+  /* ---- 动效 ---- */
+  --p5-ease: cubic-bezier(0.2, 0.9, 0.2, 1);
+  --p5-ease-back: cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  --p5-dur: 0.28s;
+
+  /* ---- 尺寸 ---- */
+  --p5-radius: 2px;
+  --p5-page-max: 1440px;
+  --p5-gutter: 120px;
+}

@@ -1,164 +1,176 @@
 <template>
-    <div class="goods-info-container">
-      <el-skeleton style="width: 100%" :loading="goodsInfoLoading" animated>
-        <template #template>
-          <el-skeleton-item variant="image" style="width: 240px; height: 240px" />
+  <div class="goods-info-container p5-page p5-goods">
+    <el-skeleton class="p5-goods__skeleton" :loading="goodsInfoLoading" animated>
+      <template #template>
+        <div class="p5-goods__panel">
+          <el-skeleton-item variant="image" style="width: 100%; height: 360px" />
           <div style="padding: 14px">
             <el-skeleton-item variant="h3" style="width: 50%" />
             <el-skeleton-item variant="text" style="margin-right: 16px" />
           </div>
-        </template>
-        <template #default>
-          <el-card :body-style="{ padding: '0px', marginBottom: '1px' }">
-            <div v-if="goodsInfoFlag">
-              <!-- 展示商品所有信息 开始 -->
-              <div class="goods-info-container-show">
-                <div class="goods-info-container-show-header">                  
-                  <div class="goods-info-container-show-header-img-box">
-                    <el-image class="header-img-box-img" :src="getServerUrl() + currentImgUrl" fit="cover" >
-                      <template #error>
-                          <div class="image-slot">
-                          <img src="@/assets/logo.png" width="125" height="125" />
-                          </div>
-                      </template>
-                    </el-image>
-
-                    <el-divider content-position="left">商品规格列表</el-divider>
-
-
-                    <div class="goods-info-container-show-header-image-carousel-container" ref="carouselContainerRef">
-                      <!-- 左侧切换按钮 -->
-                      <button class="nav-btn prev-btn" @click="scroll('prev')" :disabled="currentIndex === 0" :class="{ 'is-disabled': currentIndex === 0 }">
-                        <Icon :iconHref="'#icon-zuobian'" />
-                      </button>
-
-                      <!-- 图片滚动视窗 -->
-                      <div class="goods-info-container-show-header-carousel-viewport" ref="viewportRef">
-                        <div class="goods-info-container-show-header-carousel-track" :style="{ transform: `translateX(-${currentOffset}px)` }">
-                          <div v-for="(img, index) in goodsInfoVo.picUrlList" :key="index" class="goods-info-container-show-header-carousel-item" @click="showStr(img)">
-                            <img :src="getServerUrl() + img" class="goods-info-container-show-header-carousel-img" />
-                          </div>
-                        </div>
+        </div>
+      </template>
+      <template #default>
+        <div class="p5-goods__panel">
+          <div v-if="goodsInfoFlag" class="p5-goods__body">
+            <!-- 商品头部：画廊 + 信息 -->
+            <div class="p5-goods__head">
+              <div class="p5-gallery">
+                <div class="p5-gallery__main">
+                  <span class="p5-gallery__tag">PHANTOM GOODS</span>
+                  <el-image class="p5-gallery__img" :src="getServerUrl() + currentImgUrl" fit="cover">
+                    <template #error>
+                      <div class="image-slot">
+                        <img src="@/assets/logo.png" width="125" height="125" />
                       </div>
+                    </template>
+                  </el-image>
+                </div>
 
-                      <!-- 右侧切换按钮 -->
-                      <button class="nav-btn next-btn"  @click="scroll('next')" :disabled="isAtEnd":class="{ 'is-disabled': isAtEnd }" >
-                        <Icon :iconHref="'#icon-youbian'" />
-                      </button>
-                    </div>
+                <div class="p5-gallery__bar">
+                  <span class="p5-gallery__bar-label">商品规格列表</span>
+                  <span class="p5-gallery__bar-en">SKU GALLERY</span>
+                </div>
 
-                  </div>
+                <div class="p5-gallery__strip" ref="carouselContainerRef">
+                  <button class="p5-gallery__arrow" @click="scroll('prev')" :disabled="currentIndex === 0">
+                    <Icon :iconHref="'#icon-zuobian'" />
+                  </button>
 
-                  
-
-                  <div class="goods-info-container-show-header-info-box">
-                    <el-card class="goods-info-container-show-header-info-box-top">
-                      <div>{{ goodsInfoVo.goodName }}</div>
-                      <div>{{ goodsInfoVo.goodsSn }}</div>
-                      <div>{{ goodsInfoVo.keywords }}</div>
-                    </el-card>
-                    <div class="goods-info-container-show-header-info-box-sku">
-                      <div v-for="item in goodsInfoVo.skuListVoList" :key="item.id" class="goods-info-container-show-header-info-box-sku-container" :class="{'sku-disabled': item.goodsNumber <= 0, 'sku-active': item.goodsNumber > 0, 'sku-in-cart': selectedSkuId == item.id }" @click="handleSkuClick(item)">
-                        <div class="header-info-box-sku-container-info">
-                          <el-image v-if="item.imgUrl" class="header-info-box-sku-container-info-img" :src="getServerUrl() + item.imgUrl" fit="cover" >
-                            <template #error>
-                                <div class="image-slot">
-                                <img src="@/assets/logo.png" width="50" height="50" />
-                                </div>
-                            </template>
-                          </el-image>
-                          <div>{{ buildAttrStr(item.attributeList) }}</div>
-                        </div>
-
-                        <div class="header-info-box-sku-container-price">
-                          <div>{{ item.retailPrice }}</div>
-                          <div>{{ item.underlinePrice }}</div>
-                        </div>
+                  <div class="p5-gallery__viewport" ref="viewportRef">
+                    <div class="p5-gallery__track" :style="{ transform: `translateX(-${currentOffset}px)` }">
+                      <div
+                        v-for="(img, index) in goodsInfoVo.picUrlList"
+                        :key="index"
+                        class="p5-gallery__thumb"
+                        @click="showStr(img)"
+                      >
+                        <img :src="getServerUrl() + img" class="p5-gallery__thumb-img" />
                       </div>
                     </div>
                   </div>
-                </div>
 
-                <el-divider />
-
-                <div class="goods-info-container-show-sku-list">
-
-
-                <!-- 底部操作区域：只有当有选中项时才显示 -->
-                <div v-if="selectedSkuId" class="sku-action-bar">
-                  <div class="quantity-selector">
-                    <span>数量：</span>
-                    <!-- <button @click.stop="tempQuantity--" :disabled="tempQuantity <= 1">-</button>
-                    <input type="number" v-model.number="tempQuantity" min="1" />
-                    <button @click.stop="tempQuantity++">+</button> -->
-                    <el-input-number v-model="tempQuantity" :min="1" />
-                  </div>
-
-                  <button class="add-btn" @click="handleAddToList">
-                    添加
+                  <button class="p5-gallery__arrow" @click="scroll('next')" :disabled="isAtEnd">
+                    <Icon :iconHref="'#icon-youbian'" />
                   </button>
-                  
-                  <button class="add-btn" @click="handleAddToCart">
-                    加入购物车
-                  </button>
-
-                  <button class="add-btn" @click="handleGoodsBuy">
-                    购买
-                  </button>
-                </div>
-
-                <div v-if="cartList.length > 0" class="selected-list-container">
-                  <h3>已选商品清单</h3>
-                  <div class="goods-sku-select-cart-list">
-                    <div v-for="cartItem in cartList" :key="cartItem.skuId" class="goods-info-container-show-header-info-box-sku-container list-goods-sku-select-item" :class="{ 'is-current-selected': cartItem.skuId === selectedSkuId }">
-                      <img :src="getServerUrl() + cartItem.imgUrl" class="header-info-box-sku-container-info-img" />
-                      
-                      <div class="cart-details">
-                        <div>{{ cartItem.nameStr }}</div>
-                        <div class="cart-price">单价: ¥{{ cartItem.currentPrice }}</div>
-                      </div>
-
-                      <div class="cart-qty">
-                        x {{ cartItem.quantity }}
-                      </div>
-
-                      <div class="cart-subtotal">
-                        ¥{{ (cartItem.currentPrice * cartItem.quantity).toFixed(2) }}
-                      </div>
-
-                      <button class="btn-del" @click="removeCartItem(cartItem.skuId)">
-                        删除
-                      </button>
-                    </div>
-                  </div>
-
-
-                  <div class="total-bar">
-                    总计金额: <span class="total-price">¥{{ totalPrice.toFixed(2) }}</span>
-                  </div>
-
-                </div>
-
-
-
-                </div>
-
-
-                <el-divider content-position="left">商品信息介绍</el-divider>
-
-                <div class="goods-info-container-show-info-desc">
-                  <div v-html="goodsInfoVo.goodsDesc"></div>
                 </div>
               </div>
-              <!-- 展示商品所有信息 结束 -->
+
+              <div class="p5-goods__info">
+                <div class="p5-goods__title">
+                  <span class="p5-goods__title-en">ITEM DETAIL</span>
+                  <span class="p5-goods__name">{{ goodsInfoVo.goodName }}</span>
+                </div>
+
+                <div class="p5-goods__meta">
+                  <span class="p5-meta"><em>SN</em>{{ goodsInfoVo.goodsSn }}</span>
+                  <span class="p5-meta"><em>KEY</em>{{ goodsInfoVo.keywords }}</span>
+                </div>
+
+                <div class="p5-goods__sku-head">
+                  选择规格
+                  <span>SELECT SKU</span>
+                </div>
+
+                <div class="p5-sku-grid">
+                  <div
+                    v-for="item in goodsInfoVo.skuListVoList"
+                    :key="item.id"
+                    class="p5-sku"
+                    :class="{ 'is-disabled': item.goodsNumber <= 0, 'is-selected': selectedSkuId == item.id }"
+                    @click="handleSkuClick(item)"
+                  >
+                    <span class="p5-sku__flag">SELECTED</span>
+                    <div class="p5-sku__media">
+                      <el-image v-if="item.imgUrl" class="p5-sku__img" :src="getServerUrl() + item.imgUrl" fit="cover">
+                        <template #error>
+                          <div class="image-slot">
+                            <img src="@/assets/logo.png" width="50" height="50" />
+                          </div>
+                        </template>
+                      </el-image>
+                      <div class="p5-sku__attr">{{ buildAttrStr(item.attributeList) }}</div>
+                    </div>
+
+                    <div class="p5-sku__price">
+                      <span class="p5-sku__now">{{ item.retailPrice }}</span>
+                      <span v-if="item.underlinePrice" class="p5-sku__old">¥{{ item.underlinePrice }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div v-else>
-              <goodsError />
+
+            <!-- 操作条：有选中项时显示 -->
+            <div v-if="selectedSkuId" class="p5-goods__actions">
+              <div class="p5-goods__qty">
+                <span>数量</span>
+                <em>QTY</em>
+                <el-input-number v-model="tempQuantity" :min="1" />
+              </div>
+              <div class="p5-goods__action-btns">
+                <button class="p5-btn p5-btn--ghost p5-btn--sm p5-goods__action-btn" @click="handleAddToList">添加</button>
+                <button class="p5-btn p5-btn--ink p5-btn--sm p5-goods__action-btn" @click="handleAddToCart">加入购物车</button>
+                <button class="p5-btn p5-btn--sm p5-goods__action-btn" @click="handleGoodsBuy">购买</button>
+              </div>
             </div>
-          </el-card>
-        </template>
-      </el-skeleton>
-    </div>
+
+            <!-- 已选清单 -->
+            <div v-if="cartList.length > 0" class="p5-goods__selected">
+              <div class="p5-section-head">
+                <span class="p5-section-head__mark"></span>
+                <div class="p5-section-head__text">
+                  <span class="p5-section-head__en">Selected</span>
+                  <span class="p5-section-head__cn">已选商品清单</span>
+                </div>
+              </div>
+
+              <div class="p5-selected-list">
+                <div
+                  v-for="cartItem in cartList"
+                  :key="cartItem.skuId"
+                  class="p5-selected-item"
+                  :class="{ 'is-current': cartItem.skuId === selectedSkuId }"
+                >
+                  <img :src="getServerUrl() + cartItem.imgUrl" class="p5-selected-item__img" />
+
+                  <div class="p5-selected-item__info">
+                    <span class="p5-selected-item__name">{{ cartItem.nameStr }}</span>
+                    <span class="p5-selected-item__price">单价 ¥{{ cartItem.currentPrice }}</span>
+                  </div>
+
+                  <span class="p5-selected-item__qty">x {{ cartItem.quantity }}</span>
+                  <span class="p5-selected-item__sum">¥{{ (cartItem.currentPrice * cartItem.quantity).toFixed(2) }}</span>
+                  <button class="p5-selected-item__del" @click="removeCartItem(cartItem.skuId)">删除</button>
+                </div>
+              </div>
+
+              <div class="p5-selected__total">
+                总计金额
+                <span>¥{{ totalPrice.toFixed(2) }}</span>
+              </div>
+            </div>
+
+            <!-- 商品描述 -->
+            <div class="p5-goods__desc">
+              <div class="p5-section-head">
+                <span class="p5-section-head__mark"></span>
+                <div class="p5-section-head__text">
+                  <span class="p5-section-head__en">Description</span>
+                  <span class="p5-section-head__cn">商品信息介绍</span>
+                </div>
+              </div>
+              <div class="p5-goods__desc-body" v-html="goodsInfoVo.goodsDesc"></div>
+            </div>
+          </div>
+
+          <div v-else>
+            <goodsError />
+          </div>
+        </div>
+      </template>
+    </el-skeleton>
+  </div>
 </template>
 <script setup>
 import requestUtil, { getServerUrl } from "@/util/request";
@@ -266,7 +278,7 @@ const calculateDimensions = () => {
   containerWidth.value = viewportRef.value.offsetWidth;
   
   // 2. 获取单个 item 的宽度
-  const firstItem = viewportRef.value.querySelector('.goods-info-container-show-header-carousel-item');
+  const firstItem = viewportRef.value.querySelector('.p5-gallery__thumb');
 
   if (firstItem) {
     const width = firstItem.offsetWidth;
@@ -365,33 +377,6 @@ const selectedSkuId = ref(null);
  */
 const tempQuantity = ref(1);
 
-// 3. 定义当前选中 SKU 的数量控制器
-// 使用 computed 实现双向绑定：
-// - 获取时：如果当前选中的 SKU 在 cartList 中存在，返回其数量；否则默认为 1
-// - 设置时：更新 cartList 中对应 SKU 的数量
-// const currentQuantity = computed({
-//   get() {
-//     if (!selectedSkuId.value) return 1;
-//     const found = cartList.value.find(item => item.skuId === selectedSkuId.value);
-//     return found ? found.quantity : 1;
-//   },
-//   set(val) {
-//     if (!selectedSkuId.value) return;
-    
-//     // 确保数量至少为 1
-//     const newQty = Math.max(1, val);
-    
-//     const index = cartList.value.findIndex(item => item.skuId === selectedSkuId.value);
-//     if (index > -1) {
-//       // 如果已存在，更新数量
-//       cartList.value[index].quantity = newQty;
-//     } else {
-//       // 理论上不会走到这里，因为通常先点击选中(get触发)，再修改数量(set触发)
-//       // 但为了健壮性，如果直接修改数量而未点击选中，可以忽略或自动选中
-//     }
-//   }
-// });
-
 watch(selectedSkuId, (newId) => {
   if (!newId) {
     tempQuantity.value = 1;
@@ -445,18 +430,6 @@ const removeCartItem = (skuId) => {
 const totalPrice = computed(() => {
   return cartList.value.reduce((sum, item) => sum + item.currentPrice * item.quantity, 0);
 });
-
-// // 5. 添加到购物车/确认按钮点击事件
-// const handleAddToCart = () => {
-//   if (!selectedSkuId.value) {
-//     alert('请先选择一个规格');
-//     return;
-//   }
-  
-//   // 此时 cartList 中已经通过 currentQuantity 的 setter 实时更新了数量
-//   // 这里可以执行提交到后端或父组件的操作
-//   console.log('最终提交的数据:', cartList.value);
-// };
 
 
 /**
@@ -551,259 +524,7 @@ const handleGoodsBuy = async () => {
 }
 
 
-
-
-
-
 onUnmounted(() =>{
-  // goodsInfoVo.value = ref({
-  //   id:'',
-  //   goodName:'',
-  //   shopsId:'',
-  //   goodsSn:'',
-  //   imgUrl:'',
-  //   goodsNumber:'',
-  //   keywords:'',
-  //   listPicUrl:'',
-  //   picUrlList:[],
-  //   goodsDesc:'',
-  //   sales:'',
-  //   skuBuildVo:''
-  // })
 })
 
 </script>
-<style>
-.goods-info-container{
-    margin: 0 auto;
-}
-
-
-.goods-info-container-show{
-  display: flex;
-  flex-direction: column;
-  padding: 1rem;
-  gap: 10px;
-}
-
-.goods-info-container-show-header{
-  display: flex;
-  flex-direction: row;
-  gap: 1rem;
-  height: 100%;
-}
-
-.goods-info-container-show-header-img-box{
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.header-img-box-img {
-  width: 100%;
-  height: 100%;
-  max-height: 558px;
-  max-width: 992px;
-  display: block;
-}
-
-.goods-info-container-show-header-info-box{
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-/* 容器布局 */
-.goods-info-container-show-header-image-carousel-container {
-  position: relative;
-  width: 100%;
-  max-width: 1000px; /* 可根据需要调整最大宽度 */
-  margin: 20px auto;
-  display: flex;
-  align-items: center;
-  padding: 0 40px; /* 为按钮留出空间 */
-  box-sizing: border-box;
-}
-
-/* 导航按钮 */
-.nav-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background-color: rgba(0, 0, 0, 0.5);
-  color: white;
-  border: none;
-  cursor: pointer;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
-}
-
-.nav-btn:hover:not(.is-disabled) {
-  background-color: rgba(0, 0, 0, 0.8);
-  transform: translateY(-50%) scale(1.1);
-}
-
-.nav-btn.is-disabled {
-  background-color: rgba(0, 0, 0, 0.1);
-  color: #ccc;
-  cursor: not-allowed;
-}
-
-.prev-btn { left: 0; }
-.next-btn { right: 0; }
-
-/* 可视窗口：隐藏溢出内容 */
-.goods-info-container-show-header-carousel-viewport {
-  width: 100%;
-  overflow: hidden;
-  border-radius: 8px;
-}
-
-/* 轨道：承载所有图片，负责移动 */
-.goods-info-container-show-header-carousel-track {
-  display: flex;
-  transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1); /* 平滑动画 */
-  will-change: transform; /* 性能优化 */
-}
-
-/* 图片项 */
-.goods-info-container-show-header-carousel-item {
-  flex: 0 0 auto; /* 不收缩，不放大，自动基础大小 */
-  width: 200px;   /* 固定宽度，或者使用 calc(100% / n) */
-  margin-right: 15px; /* 间距 */
-  border-radius: 6px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-  background: #f5f5f5;
-}
-
-.goods-info-container-show-header-carousel-item:last-child {
-  margin-right: 0;
-}
-
-.goods-info-container-show-header-carousel-img {
-  width: 100%;
-  height: 120px;
-  object-fit: cover;
-  display: block;
-}
-
-.goods-info-container-show-header-info-box-sku{
-  padding: 10px;
-  box-sizing: border-box;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr); 
-  gap: 12px;
-  width: 100%;
-  min-height: 550px;
-  overflow-y: auto;
-}
-
-.goods-info-container-show-header-info-box-sku-container{
-  display: flex;
-  padding: 10px;
-  background-color: #fff;
-  border-radius: 8px;
-  box-sizing: border-box;
-  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
-  border: 1px solid #ebeef5;
-  overflow: hidden;
-  transition: all 0.3s;
-}
-
-
-.sku-active:hover{
-  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.15);
-  transform: translateY(-2px);
-}
-
-/* --- 关键：禁用状态的样式 --- */
-.sku-disabled {
-  opacity: 0.6;
-  filter: grayscale(100%);
-  cursor: not-allowed;
-}
-
-.sku-disabled:hover {
-  box-shadow: none;
-  transform: none;
-  cursor: not-allowed;
-}
-
-.sku-in-cart{
-  border: 1px solid #eb8722;
-}
-
-
-.header-info-box-sku-container-info{
-  flex: 7;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.header-info-box-sku-container-info-img{
-  width: 80px;
-  height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 4px;
-  margin-right: 10px;
-  flex-shrink: 0;
-}
-
-/* 价格容器整体布局 */
-.header-info-box-sku-container-price {
-  flex: 3;
-  align-items: baseline; /* 基线对齐，让货币符号和数字底部对齐更美观 */
-  gap: 8px; /* 元素之间的间距 */
-  margin-top: 8px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  flex-direction: column;
-  justify-content: end;
-}
-
-/* 1. 零售价/现价 (核心关注点) */
-.header-info-box-sku-container-price div:nth-child(1) {
-  color: #ff5000; /* 电商橙红色，刺激购买欲 */
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-/* 可选：如果 retailPrice 包含货币符号，建议单独处理，这里假设是纯数字或已格式化字符串 */
-/* 如果 item.retailPrice 只是数字，你可以用 ::before 添加 ¥ 符号 */
-.header-info-box-sku-container-price div:nth-child(1)::before {
-  content: '¥';
-  font-size: 14px;
-  margin-right: 2px;
-  font-weight: normal;
-}
-
-
-/* 3. 划线价/其他参考价 (最次要信息) */
-.header-info-box-sku-container-price div:nth-child(2) {
-  color: #bbb;
-  font-size: 12px;
-  text-decoration: line-through;
-  line-height: 1;
-  display: none; /* 如果 underlinePrice 为空或与 marketPrice 重复，建议隐藏 */
-}
-
-
-.goods-sku-select-cart-list{
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-
-
-</style>

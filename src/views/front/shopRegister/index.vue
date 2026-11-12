@@ -1,5 +1,5 @@
 <template>
-  <div class="shop-register-container">
+  <div class="shop-register-container p5-page p5-register">
     <!-- <div class="shop-register-container-box">
       <div class="shop-register-msg">
         <div class="msg-header">
@@ -106,7 +106,7 @@
 
           <el-form-item class="loginBtn">
             <el-button type="primary" @click="handleLogin" :loading="shopLoading">注册</el-button>
-            <el-button plain @click="resetForm" style="margin-left: 60px;">重置</el-button>
+            <el-button plain @click="resetForm">重置</el-button>
           </el-form-item>
         </el-form>
         <el-form v-else ref="loginRef" :model="shopForm" :rules="shopRegisterRules" label-width="120px" class="shop-register-page">
@@ -155,7 +155,7 @@
 
           <el-form-item class="loginBtn">
             <el-button type="primary" @click="handleLogin" :loading="shopLoading">注册</el-button>
-            <el-button plain @click="resetForm" style="margin-left: 60px;">重置</el-button>
+            <el-button plain @click="resetForm">重置</el-button>
           </el-form-item>
         </el-form>
         
@@ -204,7 +204,7 @@
         <div class="browser-form">
           <el-form v-if="registerFlag" ref="loginRef" :model="shopForm" :rules="shopRegisterRules" label-width="120px" class="shop-register-page">
             <el-form-item prop="shopName"  label="店铺名称">
-              <el-input v-model="shopForm.shopName" style="max-width:240px" type="text" placeholder="店铺名称">
+              <el-input v-model="shopForm.shopName" type="text" placeholder="店铺名称">
               </el-input>
             </el-form-item>
             <el-form-item prop="imgUrl" label="店铺图片">
@@ -218,14 +218,14 @@
               </el-upload>
             </el-form-item>
             <el-form-item prop="telephone" label="联系方式">
-              <el-input v-model="shopForm.telephone" style="max-width:240px" type="text" placeholder="联系方式">
+              <el-input v-model="shopForm.telephone" type="text" placeholder="联系方式">
               </el-input>
             </el-form-item>
             <el-form-item prop="applyer" label="申请人">
-              <el-input v-model="shopForm.applyer" style="max-width:240px" type="text" placeholder="请填写申请人" />
+              <el-input v-model="shopForm.applyer" type="text" placeholder="请填写申请人" />
             </el-form-item>
             <el-form-item prop="idCard" label="身份证号">
-              <el-input v-model="shopForm.idCard" style="max-width:240px" type="text" placeholder="身份证号">
+              <el-input v-model="shopForm.idCard" type="text" placeholder="身份证号">
               </el-input>
             </el-form-item>
             <el-form-item prop="idCardFront" label="身份证正面">
@@ -252,12 +252,12 @@
 
             <el-form-item class="loginBtn">
               <el-button type="primary" @click="handleLogin" :loading="shopLoading">注册</el-button>
-              <el-button plain @click="resetForm" style="margin-left: 60px;">重置</el-button>
+              <el-button plain @click="resetForm">重置</el-button>
             </el-form-item>
           </el-form>
           <el-form v-else ref="loginRef" :model="shopForm" :rules="shopRegisterRules" label-width="120px" class="shop-register-page">
             <el-form-item prop="shopName" label="店铺名称">
-              <el-input v-model="shopForm.shopName" style="max-width:240px" type="text" placeholder="店铺名称">
+              <el-input v-model="shopForm.shopName" type="text" placeholder="店铺名称">
               </el-input>
             </el-form-item>
             <el-form-item prop="imgUrl" label="店铺图片">
@@ -271,14 +271,14 @@
               </el-upload>
             </el-form-item>
             <el-form-item prop="telephone" label="联系方式">
-              <el-input v-model="shopForm.telephone" style="max-width:240px" type="text" placeholder="联系方式">
+              <el-input v-model="shopForm.telephone" type="text" placeholder="联系方式">
               </el-input>
             </el-form-item>
             <el-form-item prop="applyer" label="申请人">
-              <el-input v-model="shopForm.applyer" style="max-width:240px" type="text" placeholder="请填写申请人" />
+              <el-input v-model="shopForm.applyer" type="text" placeholder="请填写申请人" />
             </el-form-item>
             <el-form-item prop="companyName" label="公司名称">
-              <el-input v-model="shopForm.companyName" style="max-width:240px" type="text" placeholder="公司名称">
+              <el-input v-model="shopForm.companyName" type="text" placeholder="公司名称">
               </el-input>
             </el-form-item>
             <el-form-item prop="companyLicense" label="公司证书">
@@ -294,7 +294,7 @@
 
             <el-form-item class="loginBtn">
               <el-button type="primary" @click="handleLogin" :disabled="shopForm.applyStatus == '1'" :loading="shopLoading">注册</el-button>
-              <el-button plain @click="resetForm" style="margin-left: 60px;">重置</el-button>
+              <el-button plain @click="resetForm">重置</el-button>
             </el-form-item>
           </el-form>
         </div>
@@ -502,500 +502,3 @@ const resetForm = () => {
   loginRef.value.resetFields();
 }
 </script>
-    
-  <style>
-.shop-register-container {
-  width: 100%;
-  height: 100%;
-  /* min-height: 100vh; */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: url("@/assets/system/background.jpg") no-repeat;
-  background-size: 100% 100%;
-}
-
-.shop-register-container-box{
-  width: 60%;
-  min-height: 80%;
-  display: flex;
-  justify-content: center;
-  margin: 10rem 0px;
-  background-color: rgb(49, 120, 182);
-}
-
-.shop-register-msg{
-  width: 100%;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  padding: 10px;
-  background-color: aliceblue;
-}
-
-.msg-header{
-  width: 100%;
-  flex: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: rgb(115, 150, 180);
-}
-
-.msg-header-select-box{
-  display: flex;
-  width: 80%;
-}
-
-.msg-header-select-item{
-  text-align: center;
-  flex: 1;
-  background-color: #fff;
-  transition: all 0.8s ease-in-out;
-}
-
-.msg-header-select-item:hover{
-  background-color:rgb(112, 115, 118);
-}
-
-.msg-header-select-active-item{
-  background-color:rgb(112, 115, 118);
-}
-
-.msg-header-select-not-active-item{
-  background-color:#fff;
-}
-
-.msg-context{
-  width: 100%;
-  flex: 7;
-  background-color: rgb(86, 221, 152);
-}
-
-.msg-footer{
-  width: 100%;
-  flex: 1;
-  background-color: rgb(221, 160, 102);
-}
-
-.shop-register-form {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
-}
-
-.shop-register-title {
-  color: #fff;
-  text-align: center;
-}
-
-.shop-register-page {
-  -webkit-border-radius: 5px;
-  border-radius: 5px;
-  width: 100%;
-  padding: 1em;
-  background-color: rgba(255, 255, 255);
-  -webkit-backdrop-filter: blur(10px) brightness(60%);
-  backdrop-filter: blur(10px) brightness(60%);
-  border: rgba(45, 58, 75, 0.7);
-  box-sizing: border-box;
-}
-
-.el-input--large .el-input__wrapper {
-  max-width: 240px;
-}
-
-.shop-register-footer {
-  margin: 0 auto;
-  width: 1180px;
-  height: 2.5em;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.875em;
-  line-height: 0.875em;
-  text-align: center;
-}
-
-
-
-/** 浏览器样式 */
-.browser {
-    width: 100%;
-    height: auto;
-    min-height: 250px;
-    background: lightgrey;
-    border-radius: 7px;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    position: relative;
-    box-shadow: 5px 5px 10px rgba(31, 31, 31, 0.245);
-  }
-
-  /* browser-tabs-head */
-  .browser-tabs-head {
-    background-color: #353535;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    flex: 1;
-    padding-left: 20px;
-    padding-top: 10px;
-  }
-
-  .tabs{
-    height: 100%;
-    display: flex;
-    transition: all 0.3s ease;
-  }
-
-  .tabs-active{
-    height: 100%;
-    display: flex;
-    transition: all 0.3s ease;
-  }
-
-  .tabs-active .browser-input-box{
-    flex: 1;
-    width: 100%;
-    height: 100%;
-    background-color: #515151;
-    padding: 7px;
-    display: flex;
-    border-radius: 7px 7px 0 0;
-    gap: 5px;
-  }
-
-  .browser-form{
-    flex: 5;
-  }
-
-  /* tabs-head */
-  .tabs-head {
-    background-color: #353535;
-    height: 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    padding-left: 20px;
-  }
-
-  .tabs-active .rounded-l {
-    background-color: #515151;
-    width: 20px;
-    height: 100%;
-    top: 0;
-    right: 0;
-    /* transform: translate(100%); */
-    overflow: hidden;
-  }
-  .tabs-active .rounded-l .mask-round {
-    width: 100%;
-    height: 100%;
-    transition: 0.5s;
-    background-color: #353535;
-    /* border-radius: 0 0 0 7px; */
-    border-radius: 0 0 7px 0;
-  }
-
-  .tabs-active .rounded-r {
-    background-color: #515151;
-    width: 20px;
-    height: 100%;
-    top: 0;
-    left: 0;
-    /* transform: translate(-100%); */
-    overflow: hidden;
-  }
-
-  .tabs-active .rounded-r .mask-round {
-    width: 100%;
-    height: 100%;
-    transition: 0.5s;
-    background-color: #353535;
-    /* border-radius: 0 0 7px 0; */
-    border-radius: 0 0 0 7px;
-  }
-
-  .tabs .rounded-l .mask-round {
-    width: 100%;
-    height: 100%;
-    transition: 0.5s;
-    background-color: #353535;
-  }
-
-  .tabs .rounded-r .mask-round {
-    width: 100%;
-    height: 100%;
-    transition: 0.5s;
-    background-color: #353535;
-  }
-
-
-
-  .tabs-active .tab-open{
-    display: flex;
-    background-color: #515151;
-    border-radius: 7px 7px 0 0;
-  }
-
-  .tabs .tab-open{
-    display: flex;
-    border-radius: 7px 7px 0 0;
-  }
-
-  .tab-open span {
-    color: #fff;
-    font-size: 12px;
-    padding: 10px;
-    transition: 0.5s;
-  }
-
-  .tabs-active:hover .rounded-l .mask-round{
-    border-radius: 0 0 12px 0;
-  }
-
-  .tabs-active:hover .rounded-r .mask-round{
-    border-radius: 0 0 0 12px;
-  }
-
-  .tabs-active:hover .tab-open span{
-    font-size: 16px;
-  }
-
-  .browser-input-box{
-    width: 100%;
-    height: 45px;
-    background-color: #515151;
-    padding: 10px;
-    display: flex;
-    align-items: center;
-    border-radius: 7px 7px 0 0;
-    box-sizing: border-box;
-    gap: 5px;
-  }
-
-  .browser-input-box input {
-    background-color: #3b3b3b;
-    border: 2px solid transparent;
-    height: 100%;
-    max-width: 70%;
-    border-radius: 20px;
-    outline: none;
-    color: #fff;
-    padding: 0 15px;
-    flex: 1;
-    transition: 0.2s ease-in-out;
-  }
-
-  .browser-input-box input:hover {
-    background-color: #5d5d5d;
-  }
-
-  .browser-input-box input:focus {
-    border-color: rgb(173, 214, 255);
-    background-color: #3b3b3b;
-    transition: none;
-  }
-
-  .browser-input-box input::placeholder {
-    color: #fff;
-  }
-
-  .browser-input-box button {
-    width: 27px;
-    height: 25px;
-    border: none;
-    background-color: transparent;
-    color: #fff;
-    border-radius: 50%;
-    transition: 0.2s ease-in-out;
-  }
-
-  .browser-input-box button:disabled {
-    opacity: 0.4;
-  }
-
-  .browser-input-box button:hover {
-    background-color: #5d5d5d;
-  }
-
-  .browser-input-box button:disabled:hover {
-    background-color: transparent;
-  }
-
-
-
-
-
-
-
-
-
-  .tabs-head .tab-open {
-    width: 100px;
-    height: 34px;
-    border-radius: 7px 7px 0 0;
-    background-color: #515151;
-    display: flex;
-    gap: 5px;
-    align-items: start;
-    justify-content: space-between;
-    padding: 4px 8px;
-    position: relative;
-  }
-
-  .tabs-head .tab-open .close-tab {
-    color: #fff;
-    font-size: 9px;
-    padding: 1px 4px 1px 4px;
-    border-radius: 50%;
-    cursor: default;
-  }
-  .tabs-head .tab-open .close-tab:hover {
-    background-color: #5d5d5d;
-  }
-
-  .tabs-head .tab-open .rounded-l {
-    position: absolute;
-    background-color: #515151;
-    width: 20px;
-    height: 100%;
-    top: 0;
-    right: 0;
-    transform: translate(100%);
-    overflow: hidden;
-  }
-  .tabs-head .tab-open .rounded-l .mask-round {
-    width: 100%;
-    height: 100%;
-    background-color: #353535;
-    border-radius: 0 0 0 7px;
-  }
-
-  .tabs-head .tab-open .rounded-r {
-    position: absolute;
-    background-color: #515151;
-    width: 20px;
-    height: 24px;
-    top: 0;
-    left: 0;
-    transform: translate(-100%);
-    overflow: hidden;
-  }
-
-  .tabs-head .tab-open .rounded-r .mask-round {
-    width: 100%;
-    height: 100%;
-    background-color: #353535;
-    border-radius: 0 0 7px 0;
-  }
-
-  .tabs-head .tab-open span {
-    color: #fff;
-    font-size: 10px;
-  }
-
-  .tabs-head .window-opt {
-    display: flex;
-  }
-
-  .tabs-head .window-opt button {
-    height: 30px;
-    width: 30px;
-    border: none;
-    background-color: transparent;
-    transition: 0.1s ease-out;
-    color: #fff;
-    margin-bottom: 10px;
-  }
-
-  .tabs-head .window-opt button:hover {
-    background-color: #515151c8;
-  }
-
-  .tabs-head .window-opt .window-close:hover {
-    background-color: rgb(255, 52, 52);
-  }
-
-  /* head-browser */
-  .head-browser {
-    position: absolute;
-    top: 30px;
-    width: 100%;
-    height: 40px;
-    background-color: #515151;
-    padding: 7px;
-    display: flex;
-    border-radius: 7px 7px 0 0;
-    gap: 5px;
-  }
-
-  .head-browser input {
-    background-color: #3b3b3b;
-    border: 2px solid transparent;
-    height: 100%;
-    border-radius: 20px;
-    outline: none;
-    color: #fff;
-    padding: 0 15px;
-    flex: 1;
-    transition: 0.2s ease-in-out;
-  }
-
-  .head-browser input:hover {
-    background-color: #5d5d5d;
-  }
-
-  .head-browser input:focus {
-    border-color: rgb(173, 214, 255);
-    background-color: #3b3b3b;
-    transition: none;
-  }
-
-  .head-browser input::placeholder {
-    color: #fff;
-  }
-
-  .head-browser button {
-    width: 27px;
-    height: 25px;
-    border: none;
-    background-color: transparent;
-    color: #fff;
-    border-radius: 50%;
-    transition: 0.2s ease-in-out;
-  }
-
-  .head-browser button:disabled {
-    opacity: 0.4;
-  }
-
-  .head-browser button:hover {
-    background-color: #5d5d5d;
-  }
-
-  .head-browser button:disabled:hover {
-    background-color: transparent;
-  }
-
-  .head-browser .star {
-    color: #fff;
-    position: absolute;
-    right: 45px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 15px;
-    opacity: 0.7;
-    height: 18px;
-    width: 19px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-bottom: 3px;
-  }
-</style>

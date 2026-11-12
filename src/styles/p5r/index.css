@@ -1,0 +1,19 @@
+/* ============================================================
+ * P5R LIGHT THEME · ENTRY
+ * 统一入口：仅在 main.js 引入本文件
+ * 顺序：令牌 → 基础 → 布局 → 页面
+ * ============================================================ */
+
+@import "./tokens.css";
+@import "./base.css";
+@import "./layout.css";
+@import "./home.css";
+@import "./goods.css";
+@import "./cart.css";
+@import "./checkout.css";
+@import "./orders.css";
+@import "./register.css";
+@import "./address.css";
+@import "./goods-list.css";
+@import "./pay-result.css";
+@import "./user-center.css";

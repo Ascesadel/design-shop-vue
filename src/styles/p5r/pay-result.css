@@ -1,0 +1,223 @@
+/* ============================================================
+ * P5R LIGHT · 支付结果页
+ * 依赖 tokens.css 变量
+ * ============================================================ */
+
+.p5-result {
+  position: relative;
+  overflow: hidden;
+  padding: 40px clamp(20px, 5vw, 72px) 72px;
+  background: var(--p5-paper);
+}
+
+/* ---------- 背景装饰（与详情页 / 支付页同一套斜切条语言）---------- */
+.p5-result__deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.p5-result__deco-slash {
+  position: absolute;
+  right: 0;
+  display: block;
+  transform: skewY(-8deg);
+  transform-origin: right top;
+}
+
+.p5-result__deco-slash--red {
+  top: 20px;
+  width: 38%;
+  height: 10px;
+  background: var(--p5-red);
+}
+
+.p5-result__deco-slash--ink {
+  top: 50px;
+  width: 22%;
+  height: 4px;
+  background: var(--p5-ink);
+  opacity: 0.72;
+}
+
+.p5-result__deco-dots {
+  position: absolute;
+  top: 88px;
+  right: 6%;
+  width: 170px;
+  height: 110px;
+  background-image: radial-gradient(circle, var(--p5-ink) 2px, transparent 2px);
+  background-size: 18px 18px;
+  opacity: 0.07;
+}
+
+/* ---------- 头部 ---------- */
+.p5-result__hero {
+  position: relative;
+  z-index: 1;
+  max-width: 880px;
+  margin: 0 auto 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.p5-result__stamp {
+  padding: 6px 18px;
+  background: var(--p5-ink);
+  color: var(--p5-paper-2);
+  font-family: var(--p5-font-display);
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  transform: skewX(-8deg);
+}
+
+.p5-result--ok .p5-result__stamp {
+  background: var(--p5-red);
+}
+
+.p5-result__desc {
+  max-width: 560px;
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--p5-ink-mute);
+}
+
+/* ---------- 交易信息 ---------- */
+.p5-result__panel {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto 24px;
+  padding: 20px 24px 18px;
+  border: var(--p5-border);
+  background: var(--p5-paper-2);
+  box-shadow: var(--p5-shadow-sm);
+}
+
+.p5-result__panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 6px;
+  border-bottom: 2px solid var(--p5-ink);
+}
+
+.p5-result__panel-title {
+  font-family: var(--p5-font-display);
+  font-size: 12px;
+  letter-spacing: var(--p5-tracking-wide);
+  color: var(--p5-ink);
+}
+
+.p5-result__panel-badge {
+  padding: 3px 10px;
+  border: 1px solid var(--p5-red);
+  color: var(--p5-red);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+}
+
+.p5-result--ok .p5-result__panel-badge {
+  border-color: var(--p5-ink);
+  color: var(--p5-ink);
+}
+
+.p5-result__rows {
+  margin: 0;
+  padding: 0;
+}
+
+.p5-result__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--p5-ink-line);
+}
+
+.p5-result__row:last-child {
+  border-bottom: 0;
+}
+
+.p5-result__row dt {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--p5-ink-mute);
+}
+
+.p5-result__row dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--p5-ink);
+  text-align: right;
+  word-break: break-all;
+}
+
+.p5-result__sn {
+  font-family: var(--p5-font-display);
+  letter-spacing: 0.06em;
+}
+
+.p5-result__amount {
+  font-family: var(--p5-font-display);
+  font-size: 24px !important;
+  color: var(--p5-red) !important;
+}
+
+.p5-result__note {
+  margin: 14px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--p5-ink-mute);
+}
+
+/* ---------- 操作 ---------- */
+.p5-result__actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 14px;
+  flex-wrap: wrap;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.p5-result__btn {
+  flex: 0 1 auto;
+  padding: 14px 26px;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 640px) {
+  .p5-result {
+    padding: 26px 16px 48px;
+  }
+
+  .p5-result__panel {
+    padding: 16px 14px;
+  }
+
+  .p5-result__deco-slash--red {
+    width: 56%;
+  }
+
+  .p5-result__actions {
+    flex-direction: column;
+  }
+
+  .p5-result__btn {
+    width: 100%;
+  }
+}

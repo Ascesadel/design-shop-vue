@@ -1,0 +1,618 @@
+/* ============================================================
+ * P5R LIGHT THEME · ORDERS
+ * 订单列表页（模板沿用原有 front-order-* 类名，样式统一在此维护）
+ * ============================================================ */
+
+.p5-orders {
+  position: relative;
+  display: block;
+  min-height: 100vh;
+  padding: 32px clamp(20px, 5vw, 72px) 40px;
+  overflow: hidden;
+}
+
+.p5-orders::after {
+  content: "ORDER LEDGER";
+  position: absolute;
+  right: 0;
+  bottom: 20px;
+  font-family: var(--p5-font-display);
+  font-size: 110px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--p5-ink);
+  opacity: 0.06;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.p5-orders .front-order-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* ---------- 标题 ---------- */
+.p5-orders .front-order-header {
+  margin-bottom: 22px;
+}
+
+/* 标题：斜切/裁切只作用于背景层，文字保持直立不被裁 */
+.p5-orders .front-order-title-box {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex-direction: column;
+  padding: 12px 44px 12px 22px;
+  background: transparent;
+}
+
+.p5-orders .front-order-title-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-sizing: border-box;
+  background: var(--p5-red);
+  border: var(--p5-line-bold) solid var(--p5-ink);
+  box-shadow: var(--p5-shadow);
+  transform: skewX(var(--p5-skew));
+  clip-path: var(--p5-clip-tag);
+}
+
+.p5-orders .front-order-title-box::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 22px;
+  height: 22px;
+  background: var(--p5-ink);
+  transform: skewX(calc(var(--p5-skew) * -1));
+}
+
+.p5-orders .front-order-title-text {
+  margin: 0;
+  font-family: var(--p5-font-display);
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--p5-paper-2);
+}
+
+.p5-orders .front-order-title-text::after {
+  content: "我的订单 · ORDER LEDGER";
+  display: block;
+  margin-top: 2px;
+  font-family: var(--p5-font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  color: rgba(255, 252, 246, 0.8);
+}
+
+/* ---------- 筛选栏 ---------- */
+.p5-orders .front-order-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  background: var(--p5-paper-3);
+  border: var(--p5-line) solid var(--p5-ink);
+  border-left: 7px solid var(--p5-red);
+  box-shadow: 4px 4px 0 var(--p5-paper-4);
+}
+
+.p5-orders .front-order-input-group {
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+}
+
+.p5-orders .front-order-input {
+  width: 100%;
+  padding: 9px 14px;
+  background: var(--p5-paper-2);
+  border: var(--p5-line) solid var(--p5-ink);
+  color: var(--p5-ink);
+  font-family: var(--p5-font-body);
+  font-size: 13px;
+  font-weight: 600;
+  outline: none;
+  transition: all var(--p5-dur) var(--p5-ease);
+}
+
+.p5-orders .front-order-input::placeholder {
+  color: var(--p5-ink-mute);
+  letter-spacing: 0.08em;
+}
+
+.p5-orders .front-order-input:focus {
+  border-color: var(--p5-red);
+  box-shadow: 3px 3px 0 var(--p5-red-soft);
+}
+
+/* 状态筛选：自实现下拉（原生 select 的文字会贴边被裁，且系统弹层不可控） */
+.p5-orders .front-order-select-wrap {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 170px;
+  max-width: 240px;
+}
+
+.p5-orders .front-order-select {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 9px 12px 9px 16px;
+  border: var(--p5-line) solid var(--p5-ink);
+  border-radius: 0;
+  background: var(--p5-paper-2);
+  color: var(--p5-ink);
+  font-family: var(--p5-font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--p5-dur) var(--p5-ease);
+}
+
+/* 文字按内容排布，不压缩、不省略、不被裁 */
+.p5-orders .front-order-select__text {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.2;
+}
+
+.p5-orders .front-order-select__caret {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-right: 2px solid var(--p5-ink);
+  border-bottom: 2px solid var(--p5-ink);
+  transform: rotate(45deg);
+  transition: transform var(--p5-dur) var(--p5-ease);
+}
+
+.p5-orders .front-order-select-wrap.is-open .front-order-select__caret {
+  margin-top: 3px;
+  transform: rotate(-135deg);
+}
+
+.p5-orders .front-order-select:hover,
+.p5-orders .front-order-select-wrap.is-open .front-order-select {
+  border-color: var(--p5-red);
+}
+
+.p5-orders .front-order-select:focus-visible {
+  outline: 2px solid var(--p5-red);
+  outline-offset: -4px;
+}
+
+.p5-orders .front-order-select__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 20;
+  box-sizing: border-box;
+  min-width: 100%;
+  padding: 6px;
+  background: var(--p5-paper-2);
+  border: 2px solid var(--p5-ink);
+  box-shadow: var(--p5-shadow-paper);
+}
+
+.p5-orders .front-order-select__option {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--p5-ink);
+  font-family: var(--p5-font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.p5-orders .front-order-select__option:hover {
+  background: var(--p5-red-ghost);
+}
+
+.p5-orders .front-order-select__option.is-active {
+  background: var(--p5-red);
+  color: var(--p5-paper-2);
+}
+
+.p5-orders .front-order-btn {
+  padding: 10px 26px;
+  background: var(--p5-red);
+  border: var(--p5-line-bold) solid var(--p5-ink);
+  color: var(--p5-paper-2);
+  font-family: var(--p5-font-display);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--p5-ink);
+  clip-path: var(--p5-clip-btn);
+  transform: skewX(var(--p5-skew-soft));
+  transition: all var(--p5-dur) var(--p5-ease);
+}
+
+.p5-orders .front-order-btn:hover {
+  background: var(--p5-ink);
+  transform: skewX(var(--p5-skew-soft)) translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--p5-red);
+}
+
+/* ---------- 表格 ---------- */
+.p5-orders .front-order-table-wrapper {
+  position: relative;
+  background: var(--p5-paper-2);
+  border: var(--p5-border-bold);
+  box-shadow: var(--p5-shadow);
+  overflow-x: auto;
+}
+
+.p5-orders .front-order-table {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+  color: var(--p5-ink);
+}
+
+.p5-orders .front-order-th {
+  padding: 13px 16px;
+  background: var(--p5-paper-3);
+  color: var(--p5-ink);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: var(--p5-line-bold) solid var(--p5-ink);
+  border-right: 1px solid var(--p5-paper-4);
+}
+
+.p5-orders .front-order-th:last-child {
+  border-right: none;
+}
+
+.p5-orders .front-order-th::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  background: var(--p5-red);
+  transform: skewY(var(--p5-skew-strong));
+}
+
+.p5-orders .front-order-td {
+  padding: 12px 16px;
+  border-bottom: 1px dashed var(--p5-ink-line);
+  vertical-align: middle;
+  font-size: 13px;
+  color: var(--p5-ink-soft);
+}
+
+.p5-orders .front-order-row {
+  cursor: pointer;
+  transition: background var(--p5-dur) var(--p5-ease);
+}
+
+.p5-orders .front-order-row:hover {
+  background: var(--p5-red-ghost);
+}
+
+.p5-orders .front-order-row:hover .front-order-td {
+  border-bottom-color: var(--p5-red-line);
+}
+
+/* 订单号列 */
+.p5-orders .front-order-td:first-child {
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: var(--p5-red);
+}
+
+.p5-orders .front-order-td:first-child span {
+  display: inline-block;
+  padding: 2px 6px;
+  background: var(--p5-paper-3);
+  border: 1px solid var(--p5-paper-4);
+}
+
+.p5-orders .front-order-td:first-child span.is-dim {
+  opacity: 0.55;
+}
+
+.p5-orders .front-order-td--action,
+.p5-orders .p5-orders__td--action {
+  text-align: center;
+}
+
+/* 商品单元格 */
+.p5-orders .front-order-product-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.p5-orders .front-order-product-img {
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+  border: var(--p5-line) solid var(--p5-ink);
+  transform: rotate(-3deg);
+  background: var(--p5-paper-3);
+  transition: all var(--p5-dur) var(--p5-ease);
+}
+
+.p5-orders .front-order-row:hover .front-order-product-img {
+  transform: rotate(0deg) scale(1.06);
+  border-color: var(--p5-red);
+}
+
+.p5-orders .front-order-product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.p5-orders .front-order-product-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--p5-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 240px;
+}
+
+.p5-orders .front-order-product-category {
+  font-family: var(--p5-font-display);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--p5-ink-mute);
+}
+
+/* 金额 */
+.p5-orders .front-order-amount {
+  font-family: var(--p5-font-display);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  color: var(--p5-red);
+}
+
+/* 状态标签：文字层不倾斜、不裁切；斜切/描边/阴影只画在背景层 ::before 上 */
+.p5-orders .front-order-status {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: none;
+  padding: 6px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--p5-ink);
+  font-family: var(--p5-font-body);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.p5-orders .front-order-status::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-sizing: border-box;
+  background: var(--p5-paper-3);
+  border: var(--p5-line) solid var(--p5-ink);
+  box-shadow: 2px 2px 0 var(--p5-ink);
+  transform: skewX(var(--p5-skew-soft));
+}
+
+.p5-orders .status-pending { color: #8a5a00; }
+.p5-orders .status-pending::before { background: var(--p5-yellow-soft); }
+
+.p5-orders .status-paid { color: var(--p5-ink); }
+.p5-orders .status-paid::before { background: var(--p5-paper-2); }
+
+.p5-orders .status-shipped { color: #1c5f6b; }
+.p5-orders .status-shipped::before { background: var(--p5-cyan-soft); }
+
+.p5-orders .status-completed { color: var(--p5-paper-2); }
+.p5-orders .status-completed::before {
+  background: var(--p5-red);
+  box-shadow: 2px 2px 0 var(--p5-ink);
+}
+
+.p5-orders .status-refund { color: var(--p5-red); }
+.p5-orders .status-refund::before {
+  background: var(--p5-paper-2);
+  border-color: var(--p5-red);
+}
+
+.p5-orders .status-closed { color: var(--p5-ink-mute); }
+.p5-orders .status-closed::before {
+  background: var(--p5-paper-4);
+  border-color: var(--p5-ink-mute);
+  box-shadow: 2px 2px 0 var(--p5-paper-3);
+}
+
+.p5-orders .status-idle { color: var(--p5-ink-soft); }
+
+/* 操作按钮 */
+.p5-orders .front-order-action-btn {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--p5-line) solid var(--p5-ink);
+  background: var(--p5-paper-2);
+  color: var(--p5-ink);
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  transform: skewX(var(--p5-skew-soft));
+  transition: all var(--p5-dur) var(--p5-ease);
+}
+
+.p5-orders .front-order-action-btn:hover {
+  background: var(--p5-red);
+  color: var(--p5-paper-2);
+  transform: skewX(var(--p5-skew-soft)) translateX(3px);
+}
+
+/* 空状态 */
+.p5-orders .front-order-empty {
+  padding: 50px 20px;
+  text-align: center;
+  font-family: var(--p5-font-display);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.24em;
+  color: var(--p5-ink-mute);
+  text-transform: uppercase;
+  border-top: 2px dashed var(--p5-ink-line);
+}
+
+/* ---------- 分页 ---------- */
+.p5-orders .front-order-pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  color: var(--p5-ink-soft);
+}
+
+.p5-orders .front-order-pagination .el-pagination {
+  --el-pagination-bg-color: var(--p5-paper-2);
+  --el-pagination-text-color: var(--p5-ink-soft);
+  --el-pagination-button-color: var(--p5-ink);
+  --el-pagination-hover-color: var(--p5-red);
+  font-weight: 700;
+}
+
+.p5-orders .front-order-pagination .btn-prev,
+.p5-orders .front-order-pagination .btn-next,
+.p5-orders .front-order-pagination .el-pager li {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--p5-paper-2);
+  border: var(--p5-line) solid var(--p5-ink);
+  border-radius: 0;
+  color: var(--p5-ink);
+  font-family: var(--p5-font-display);
+  font-weight: 900;
+  transition: all var(--p5-dur) var(--p5-ease);
+}
+
+.p5-orders .front-order-pagination .btn-prev:hover,
+.p5-orders .front-order-pagination .btn-next:hover,
+.p5-orders .front-order-pagination .el-pager li:hover {
+  background: var(--p5-red-soft);
+  color: var(--p5-red-deep);
+}
+
+.p5-orders .front-order-pagination .el-pager li.is-active {
+  background: var(--p5-red);
+  border-color: var(--p5-ink);
+  color: var(--p5-paper-2);
+  box-shadow: 2px 2px 0 var(--p5-ink);
+  transform: translate(-1px, -1px);
+}
+
+.p5-orders .front-order-pagination .btn-prev:disabled,
+.p5-orders .front-order-pagination .btn-next:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.p5-orders .front-order-pagination .el-icon {
+  font-size: 14px;
+}
+
+.p5-orders .front-order-pagination .el-pagination__total,
+.p5-orders .front-order-pagination .el-pagination__jump {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--p5-ink-soft);
+}
+
+.p5-orders .front-order-pagination .el-select .el-select__wrapper {
+  min-height: 30px;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 768px) {
+  .p5-orders {
+    padding: 20px 14px 30px;
+  }
+
+  .p5-orders .front-order-title-text {
+    font-size: 22px;
+  }
+
+  .p5-orders .front-order-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .p5-orders .front-order-btn {
+    width: 100%;
+  }
+
+  .p5-orders .front-order-pagination {
+    justify-content: center;
+  }
+
+  .p5-orders .front-order-pagination .el-pagination__sizes,
+  .p5-orders .front-order-pagination .el-pagination__jump {
+    display: none;
+  }
+}

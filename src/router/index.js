@@ -137,7 +137,17 @@ const routes = [
       {
         path: '/front/home',
         name: '商城商品',
-        component: () => import('../views/front/home/index.vue')
+        redirect: '/front/goods/search'
+      },
+      {
+        path: '/front/user',
+        name: '个人中心',
+        component: () => import('../views/front/user/index.vue')
+      },
+      {
+        path: '/front/order/pay/result',
+        name: '支付结果',
+        component: () => import('../views/front/payResult/index.vue')
       },
       {
         path: '/front/cart',

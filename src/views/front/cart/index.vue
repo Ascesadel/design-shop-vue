@@ -1,59 +1,3 @@
-<template>
-    <div class="front-cart-container">
-    <!-- 背景网点 -->
-    <div class="bg-halftone"></div>
-
-    <!-- 头部 -->
-    <header class="front-cart-header">
-      <h1 class="glitch-text" data-text="PHANTOM CART">PHANTOM CART</h1>
-    </header>
-
-    <header class="front-cart-header">
-      <h1 class="glitch-text"  @click="handleDrawerValue">收货地址</h1>
-    </header>
-
-    <main class="front-cart-layout">
-      <!-- 商品列表 -->
-      <section class="product-list">
-        <div v-for="item in products" :key="item.id" class="front-cart-card">
-          <div class="card-inner">
-            <img :src="item.image" class="card-img" />
-            <div class="card-info">
-              <h3>{{ item.name }}</h3>
-              <p class="price">¥ {{ item.price }}</p>
-              <button 
-                class="p5r-btn" 
-                @click="addToCart(item)"
-                :class="{ 'taken': isInCart(item.id) }"
-              >
-                {{ isInCart(item.id) ? 'SECURED' : 'STEAL' }}
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 结算侧边栏 -->
-      <aside class="summary-panel">
-        <h2>TOTAL</h2>
-        <div class="total-price">¥ {{ totalPrice }}</div>
-        <ul class="cart-items">
-          <li v-for="c in cart" :key="c.id" class="cart-item">
-            <span>{{ c.name }} x{{ c.quantity }}</span>
-            <button @click="removeFromCart(c.id)" class="remove-btn">×</button>
-          </li>
-        </ul>
-        <button class="front-cart-btn checkout-btn" @click="checkout">
-          EXECUTE HEIST
-        </button>
-      </aside>
-    </main>
-  </div>
-
-  <AddressDrawer v-model="addressDrawerVisible" :addressDrawerVisible="addressDrawerVisible" />
-
-</template>
-
 <script setup>
 import { ref, computed, onMounted } from 'vue';
 import store from '@/store';
@@ -124,172 +68,75 @@ onMounted(() => {
 
 </script>
 
-<style scoped>
-/* P5R 变量 */
-:root {
-  --p5-red: #ff0033;
-  --p5-black: #0a0a0a;
-  --p5-white: #f0f0f0;
-}
+<template>
+  <div class="p5-page p5-cart">
+    <section class="p5-cart__hero">
+      <span class="p5-eyebrow">Phantom Cart</span>
+      <div class="p5-cart__hero-row">
+        <h1 class="p5-title p5-title--fit">
+          <span class="p5-title__en">Steal Your Cart</span>
+          <span class="p5-title__cn">怪盗购物车</span>
+        </h1>
+      </div>
+      <p class="p5-cart__hero-desc">
+        把心仪之物收入囊中，结账前请确认你的战利品清单。
+      </p>
+    </section>
 
-.front-cart-container {
-  min-height: 100vh;
-  background: var(--p5-black);
-  color: var(--p5-white);
-  font-family: 'Impact', sans-serif;
-  position: relative;
-  overflow: hidden;
-}
+    <main class="p5-cart__layout">
+      <!-- 商品列表 -->
+      <section class="p5-cart__list">
+        <div v-for="item in products" :key="item.id" class="p5-cart-card">
+          <div class="p5-cart-card__media">
+            <img :src="item.image" class="p5-cart-card__img" />
+            <span class="p5-cart-card__no">ITEM</span>
+          </div>
+          <div class="p5-cart-card__info">
+            <h3 class="p5-cart-card__name">{{ item.name }}</h3>
+            <p class="p5-cart-card__price">¥ {{ item.price }}</p>
+          </div>
+          <button
+            type="button"
+            class="p5-btn p5-btn--sm p5-cart-card__steal"
+            @click="addToCart(item)"
+            :class="{ 'is-secured': isInCart(item.id) }"
+          >
+            {{ isInCart(item.id) ? 'SECURED' : 'STEAL' }}
+          </button>
+        </div>
+      </section>
 
-.bg-halftone {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(#333 1px, transparent 1px);
-  background-size: 10px 10px;
-  opacity: 0.2;
-  z-index: 0;
-}
+      <!-- 结算侧边栏 -->
+      <aside class="p5-cart__summary">
+        <div class="p5-cart__summary-head">
+          <span>TOTAL</span>
+          <em>已选清单</em>
+        </div>
+        <div class="p5-cart__total"><span>¥</span>{{ totalPrice }}</div>
+        <ul class="p5-cart__items">
+          <li v-for="c in cart" :key="c.id" class="p5-cart__item">
+            <span class="p5-cart__item-name">{{ c.name }}</span>
+            <span class="p5-cart__item-qty">×{{ c.quantity }}</span>
+            <button type="button" @click="removeFromCart(c.id)" class="p5-cart__remove">×</button>
+          </li>
+        </ul>
+        <div v-if="cart.length === 0" class="p5-cart__empty">暂无战利品 / EMPTY</div>
+        <div class="p5-cart__actions">
+          <button type="button" class="p5-btn p5-cart__checkout" @click="checkout">
+            EXECUTE HEIST · 结算
+          </button>
+          <button
+            type="button"
+            class="p5-btn p5-btn--ghost p5-cart__address"
+            @click="handleDrawerValue"
+          >
+            收货地址
+          </button>
+        </div>
+      </aside>
+    </main>
+  </div>
 
-.front-cart-header {
-  padding: 2rem;
-  border-bottom: 4px solid var(--p5-red);
-  background: linear-gradient(90deg, #000 70%, var(--p5-red) 70%);
-  position: relative;
-  z-index: 1;
-}
+  <AddressDrawer v-model="addressDrawerVisible" :addressDrawerVisible="addressDrawerVisible" />
 
-.glitch-text {
-  font-size: 3rem;
-  text-align: center;
-  margin: 0;
-  transform: skewX(-15deg);
-  text-shadow: 3px 3px 0 var(--p5-red);
-}
-
-.front-cart-layout {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 2rem;
-  padding: 2rem;
-  max-width: 1200px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
-}
-
-/* 商品卡片 */
-.front-cart-card {
-  background: #000;
-  border: 2px solid #fff;
-  transform: skewX(-15deg);
-  margin-bottom: 1.5rem;
-  transition: 0.3s;
-  overflow: hidden;
-}
-
-.front-cart-card:hover {
-  border-color: var(--p5-red);
-  box-shadow: -5px 5px 0 var(--p5-red);
-}
-
-.card-inner {
-  display: flex;
-  padding: 1rem;
-  transform: skewX(15deg); /* 内容反向倾斜 */
-  gap: 1rem;
-  align-items: center;
-}
-
-.card-img {
-  width: 80px;
-  height: 80px;
-  border: 1px solid #fff;
-  filter: grayscale(100%);
-}
-
-.front-cart-card:hover .card-img {
-  filter: grayscale(0%);
-}
-
-.card-info h3 {
-  margin: 0;
-  font-size: 1.5rem;
-}
-
-.price {
-  color: var(--p5-red);
-  font-weight: bold;
-}
-
-/* 按钮样式 */
-.p5r-btn {
-  background: #000;
-  color: #fff;
-  border: 2px solid #fff;
-  padding: 0.5rem 1.5rem;
-  font-family: inherit;
-  font-weight: bold;
-  cursor: pointer;
-  transform: skewX(-10deg);
-  transition: 0.2s;
-}
-
-.p5r-btn:hover:not(.taken) {
-  background: var(--p5-red);
-  border-color: var(--p5-red);
-  color: #000;
-}
-
-.p5r-btn.taken {
-  border-color: #555;
-  color: #555;
-  cursor: default;
-}
-
-/* 侧边栏 */
-.summary-panel {
-  background: #fff;
-  color: #000;
-  padding: 2rem;
-  transform: skewX(-15deg);
-  border: 4px solid var(--p5-red);
-  height: fit-content;
-}
-
-.summary-panel h2 {
-  transform: skewX(15deg);
-  border-bottom: 3px solid #000;
-}
-
-.total-price {
-  font-size: 2.5rem;
-  color: var(--p5-red);
-  text-align: right;
-  transform: skewX(15deg);
-  margin: 1rem 0;
-}
-
-.cart-items {
-  list-style: none;
-  padding: 0;
-  transform: skewX(15deg);
-  max-height: 300px;
-  overflow-y: auto;
-}
-
-.cart-item {
-  display: flex;
-  justify-content: space-between;
-  border-bottom: 1px dashed #000;
-  padding: 0.5rem 0;
-}
-
-.checkout-btn {
-  width: 100%;
-  background: var(--p5-red);
-  color: #000;
-  border-color: #000;
-  margin-top: 1rem;
-  transform: skewX(15deg);
-}
-</style>
+</template>

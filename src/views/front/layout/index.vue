@@ -1,5 +1,5 @@
 <template>
-  <div class="front-layout-idx">
+  <div class="front-layout-idx p5-page p5-layout">
     <el-container>
       <Header />
       <el-main><router-view></router-view></el-main>

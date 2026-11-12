@@ -1,5 +1,5 @@
 <template>
-  <div class="app-container">
+  <div class="menu-app-container">
     <el-row class="header">
       <el-button type="success" @click="handleDialogValue()">
         <Icon :iconHref="'#icon-xinjian'" />&nbsp;&nbsp;新增
@@ -157,6 +157,15 @@ onMounted(() => {
 });
 </script>
 <style scoped>
+.menu-app-container{
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  flex-direction: column;
+}
+
 .header {
   padding-bottom: 16px;
   box-sizing: border-box;

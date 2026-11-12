@@ -1,128 +1,54 @@
 <template>
-  <footer class="footer footer_bg_color">
-      <div class="footer-top">
-      </div>
-      <div class="footer-middle">
-        <div class="footer-middle-left">
-            <div class="middle-title">?TalkMsg?</div>
-            <div class="middle-context">
-                Dream Lights Dark Cosmos
-            </div>
-        </div>
-        <div class="footer-middle-right">
-            <div class="middle-card">
-                <div class="middle-card-title">商品</div>
-                <div class="middle-card-body">
-                    <div class="middle-card-body-context">Prices drop</div>
-                    <div class="middle-card-body-context">New products</div>
-                    <div class="middle-card-body-context">Best sales</div>
-                </div>
-            </div>
-            <div class="middle-card">
-                <div class="middle-card-title">关于我们</div>
-                <div class="middle-card-body">
-                    <div class="middle-card-body-context">Delivery</div>
-                    <div class="middle-card-body-context">Legal Notice</div>
-                    <div class="middle-card-body-context">About us</div>
-                </div>
-            </div>
+  <footer class="p5-footer">
+    <div class="p5-footer__stripe"></div>
+
+    <div class="p5-footer__inner">
+      <div class="p5-footer__brand">
+        <span class="p5-footer__title">PHANTOM SHOP</span>
+        <p class="p5-footer__desc">
+          欢迎来到心之怪盗团的线上杂货铺，这里收罗了来自东京街头的杂货、甜点与怪盗装备。
+          每一件商品都经过严格挑选，只为让你的日常多一点叛逆的余味。
+        </p>
+        <div class="p5-footer__tags">
+          <span class="p5-tag p5-tag--on-dark">P5R</span>
+          <span class="p5-tag p5-tag--red p5-tag--red-on-dark">TAKE YOUR TIME</span>
+          <span class="p5-tag p5-tag--ghost p5-tag--ghost-on-dark">PHANTOM</span>
         </div>
       </div>
-      <div class="footer-bottom">
-         <p class="copyright-text">Copyright &copy; 2026.Company name All rights reserved.</p>
+
+      <div class="p5-footer__cols">
+        <div class="p5-footer__col">
+          <div class="p5-footer__col-title">商品</div>
+          <span class="p5-footer__link">Prices drop</span>
+          <span class="p5-footer__link">New products</span>
+          <span class="p5-footer__link">Best sales</span>
+        </div>
+        <div class="p5-footer__col">
+          <div class="p5-footer__col-title">关于我们</div>
+          <span class="p5-footer__link">Delivery</span>
+          <span class="p5-footer__link">Legal Notice</span>
+          <span class="p5-footer__link">About us</span>
+        </div>
+        <div class="p5-footer__col">
+          <div class="p5-footer__col-title">账户</div>
+          <span class="p5-footer__link" @click="go('/front/user')">个人中心</span>
+          <span class="p5-footer__link" @click="go('/front/order')">我的订单</span>
+          <span class="p5-footer__link" @click="go('/front/cart')">购物车</span>
+        </div>
       </div>
+    </div>
+
+    <div class="p5-footer__bottom">
+      <p class="p5-footer__copyright">Copyright &copy; 2026.Company name All rights reserved.</p>
+    </div>
   </footer>
 </template>
 <script setup>
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
+
+const go = (path) => {
+  router.push(path);
+};
 </script>
-<style>
-.footer_bg_color{
-    background: url("@/assets/footer_bg.png") no-repeat;
-    background-position: center;
-    background-size: 100% 100%;
-}
-
-
-.footer-middle{
-    box-sizing: border-box;
-    border-top: 1px solid #dee2e6 !important;
-    min-height: 10rem;;
-    padding: 5rem 2rem;
-    display: flex;
-    flex-direction: row;
-    gap: 2rem;
-    align-items: center;
-}
-
-.footer-middle-left,.footer-middle-right{
-    display: flex;
-    -webkit-backdrop-filter: blur(5px);
-    backdrop-filter: blur(5px);
-    border-radius: 2rem;
-    padding: 1rem;
-    gap: 10px;
-}
-
-
-.footer-middle-left{
-    flex: 1;
-    flex-direction: column;
-    background: rgba(255, 255, 255, 0.5);
-}
-
-.middle-title{
-    font-size: 36px;
-    font-weight: bold;
-    text-align: center;
-}
-
-.middle-context{
-    text-indent: 2em;
-    color: #373737;
-}
-
-.footer-middle-right{
-    flex: 2;
-    flex-direction: row;
-    gap: 10px;
-    background: rgba(255, 255, 255, 0.85);
-}
-
-.middle-card{
-    display: flex;
-    flex-direction: column;
-    border-radius: 5px;
-    padding: 10px;
-}
-
-.middle-card-title{
-    font-size: 24px;
-    font-weight: 500;
-    text-align: center;
-}
-
-.middle-card-body{
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.middle-card-body-context{
-    font-size: 16px;
-    transition: 0.5s;
-}
-
-.middle-card-body-context:hover{
-    font-size: 20px;
-    font-weight: 600;
-    color: #ff5c00;
-}
-
-.footer-bottom{
-    text-align: center;
-    padding: 20px 0;
-    box-sizing: border-box;
-    border-top: 1px solid #dee2e6 !important;
-    background-color: rgb(244, 248, 250, 0.95);
-}
-</style>

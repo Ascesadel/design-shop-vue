@@ -1,5 +1,5 @@
 <template>
-  <el-drawer :model-value="addressDrawerVisible" size="80%"  title="收货地址列表">
+  <el-drawer :model-value="addressDrawerVisible" size="80%" title="收货地址列表" class="p5-address-drawer">
 
     <!-- 基本信息描述 -->
      <div v-if="addAddressFormFlag">
@@ -282,49 +282,3 @@ const handleClose = () => {
 }
 
 </script>
-<style >
-.address_drawer_header {
-  padding: 10px 20px;
-  background-color: #fff;
-  box-sizing: border-box;
-  border-radius: 10px;
-  margin-bottom: 16px;
-  display: flex;
-  gap: 10px;
-}
-
-.shop_header_box{
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 10px;
-}
-
-.shop_header_box_right{
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  vertical-align: baseline;
-
-}
-
-.shop_header_box_right_name{
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 16px;
-  color: #282828;
-}
-
-.shop_header_box_right_details{
-  color: #606266;
-}
-
-.shop_label{
-  padding-left: 10px;
-  border-left: 3px solid #4073FA;
-  font-size: 15px;
-  line-height: 15px;
-  color: #303133;
-}
-
-</style>

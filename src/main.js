@@ -5,6 +5,9 @@ import store from './store'
 import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
 
+// P5R 浅色主题样式（用户端）
+import './styles/p5r/index.css'
+
 import './assets/font/iconfont.css'
 import './assets/font/iconfont.js'
 

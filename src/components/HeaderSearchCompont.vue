@@ -19,6 +19,7 @@
         <el-icon><Refresh /></el-icon>
         重置
       </el-button>
+      <slot name="actions"></slot>
       <el-button v-if="showCollapseBtn" link type="primary" @click="toggleCollapse">
         {{ isCollapsed ? '展开' : '收起' }}
         <el-icon class="collapse-icon" :class="{ 'is-expanded': !isCollapsed }">

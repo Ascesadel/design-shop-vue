@@ -1,0 +1,48 @@
+/* ============================================================
+ * P5R LIGHT THEME · ADDRESS DRAWER
+ * 收货地址抽屉（购物车 / 确认订单共用）
+ * ============================================================ */
+
+.p5-address-drawer .address_drawer_header {
+  padding: 10px 20px;
+  background: var(--p5-paper-2);
+  box-sizing: border-box;
+  border: var(--p5-line) solid var(--p5-ink);
+  box-shadow: 4px 4px 0 var(--p5-paper-4);
+  margin-bottom: 16px;
+  display: flex;
+  gap: 10px;
+}
+
+.p5-address-drawer .shop_header_box {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.p5-address-drawer .shop_header_box_right {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  vertical-align: baseline;
+}
+
+.p5-address-drawer .shop_header_box_right_name {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 16px;
+  color: var(--p5-ink);
+}
+
+.p5-address-drawer .shop_header_box_right_details {
+  color: var(--p5-ink-soft);
+}
+
+.p5-address-drawer .shop_label {
+  padding-left: 10px;
+  border-left: 3px solid var(--p5-red);
+  font-size: 15px;
+  line-height: 15px;
+  color: var(--p5-ink);
+}
